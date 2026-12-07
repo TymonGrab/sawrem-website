@@ -137,7 +137,7 @@
         const r = holder.getBoundingClientRect();
         const hero = holder.closest('.page-head').getBoundingClientRect();
         const phone = innerWidth <= 820;
-        const width = phone ? Math.min(150, innerWidth * .4) : Math.min(260, Math.max(180, innerWidth * .16));
+        const width = phone ? Math.min(185, innerWidth * .5) : Math.min(350, Math.max(240, innerWidth * .22));
         const margin = phone ? 16 : 28;
         const header = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 72;
         holder.style.scale = width / r.width;
