@@ -266,10 +266,12 @@
 
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { draw(1); return; } // finished drawing, no motion
 
-  let t0 = null, visible = true, raf = 0;
+  let t0 = null, visible = true, raf = 0, built = false;
   function frame(now) {
     if (t0 === null) t0 = now + START;
     const t = now - t0;
+    // Tell the page once the first build has finished (the hero logo then moves aside)
+    if (!built && t >= BUILD) { built = true; document.dispatchEvent(new CustomEvent('hero:built')); }
     if (t < 0) { draw(0); } else {
       const c = t % CYCLE;
       if (c < BUILD) { draw(ease(c / BUILD)); svg.style.opacity = 1; }

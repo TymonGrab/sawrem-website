@@ -127,6 +127,27 @@
       trace.setAttribute('pathLength', '1');
       trace.setAttribute('class', 'lg-trace');
       house.replaceChildren(trace);
+
+      // Once the street has finished building for the first time, the big logo glides up into
+      // the hero's top-right corner and stays there, so the lit buildings can be seen in full.
+      // Uses the separate `translate`/`scale` properties so it doesn't clash with the fade-in.
+      function dock(animate) {
+        holder.classList.toggle('no-anim', !animate);
+        holder.style.translate = ''; holder.style.scale = '';     // measure from the centred spot
+        const r = holder.getBoundingClientRect();
+        const hero = holder.closest('.page-head').getBoundingClientRect();
+        const phone = innerWidth <= 820;
+        const width = phone ? Math.min(150, innerWidth * .4) : Math.min(260, Math.max(180, innerWidth * .16));
+        const margin = phone ? 16 : 28;
+        const header = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 72;
+        holder.style.scale = width / r.width;
+        holder.style.translate = `${hero.right - margin - r.right}px ${hero.top + header + (phone ? 16 : 24) - r.top}px`;
+        holder.classList.add('docked');
+      }
+      document.addEventListener('hero:built', () => {
+        dock(true);
+        addEventListener('resize', () => dock(false));
+      }, { once: true });
     })();
 
     // Brand logo strip. The set is repeated so the strip loops without a gap;

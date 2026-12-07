@@ -335,6 +335,9 @@ main.lang-fade { opacity: 0; }
 }
 @keyframes cue-drop { to { top: 100%; } }
 .scroll-cue:hover { color: var(--accent); }
+/* After the first build the logo glides to the top-right corner (index.html sets translate/scale) */
+.head-logo { transform-origin: 100% 0; transition: translate 1.8s cubic-bezier(.65,0,.25,1), scale 1.8s cubic-bezier(.65,0,.25,1); }
+.head-logo.no-anim { transition: none; }
 .head-logo .lg-up, .head-logo .lg-main, .head-logo .lg-low { opacity: .88; }
 .head-logo .lg-house { opacity: 1; }
 .head-logo svg { display: block; width: 100%; height: auto; overflow: visible; }
