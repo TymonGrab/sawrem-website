@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Referencje — Sawrem</title>
+  <link rel="icon" href="assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap&subset=latin-ext" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-title="title.references">
+  <main>
+    <header class="page-head">
+      <p class="eyebrow" data-i18n="ref.eyebrow">Referencje</p>
+      <h1 data-i18n="ref.h1">50 listów<br>referencyjnych</h1>
+      <p data-i18n="ref.lead">Opinie zarządców nieruchomości, instytucji publicznych i firm, dla których pracowaliśmy — od 1999 roku. <span class="hint">Kliknij, aby powiększyć.</span></p>
+    </header>
+
+    <nav class="filters" id="ref-filters" data-i18n-aria="ref.filterLabel"><div class="chips" id="ref-chips"></div></nav>
+    <section class="ref-grid" id="refs"></section>
+
+    <section class="cta">
+      <p class="eyebrow" data-i18n="cta.eyebrow">Masz zabytkowy budynek do remontu?</p>
+      <h2 data-i18n="cta.h2">Porozmawiajmy<br>o Twoim projekcie</h2>
+      <a class="btn" href="kontakt.html" data-i18n="cta.btn">Kontakt →</a>
+    </section>
+  </main>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/references.js"></script>
+  <script src="assets/js/logo.js"></script>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/toolbar.js"></script>
+  <script>
+    // Letters: type chips (who wrote them) + the Sort & filter panel. Each card is one letter.
+    const TYPES = ['instytucja', 'zarzadca', 'wspolnota', 'firma', 'inna']
+      .filter((ty) => REFERENCES.some((r) => r.type === ty));
+    const MAIN_CITIES = ['Wrocław', 'Legnica', 'Jelenia Góra']; // the rest go under "other cities"
+    const PERIODS = [['1999-2005', 1999, 2005], ['2006-2011', 2006, 2011], ['2016-2020', 2016, 2020]];
+    let active = 'all';
+    const grid = document.getElementById('refs');
+    const nav = document.getElementById('ref-filters');
+    const bar = document.getElementById('ref-chips');
+    const byText = (a, b) => (a || '').localeCompare(b || '', 'pl');
+    const SORTS = {
+      newest: (a, b) => (b.year ?? -1) - (a.year ?? -1),
+      oldest: (a, b) => (a.year ?? 1e4) - (b.year ?? 1e4),
+      issuer: (a, b) => byText(a.issuer, b.issuer) || (b.year ?? 0) - (a.year ?? 0),
+      city: (a, b) => byText(a.city, b.city) || (b.year ?? 0) - (a.year ?? 0),
+    };
+    const cityCount = (c) => REFERENCES.filter((r) => c === 'other' ? r.city && !MAIN_CITIES.includes(r.city) : r.city === c).length;
+
+    const tb = createToolbar(nav, {
+      fields: [
+        { type: 'search', key: 'q', placeholder: () => t('tb.phRefs') },
+        { type: 'select', key: 'sort', label: () => t('tb.sort'),
+          options: () => Object.keys(SORTS).map((v) => ({ value: v, label: t('tb.s.' + v) })) },
+        { type: 'select', key: 'city', label: () => t('tb.city'),
+          options: () => [{ value: 'all', label: t('tb.any') },
+            ...MAIN_CITIES.map((c) => ({ value: c, label: `${c} (${cityCount(c)})` })),
+            { value: 'other', label: `${t('filter.other')} (${cityCount('other')})` }] },
+        { type: 'select', key: 'period', label: () => t('tb.period'),
+          options: () => [{ value: 'all', label: t('tb.any') },
+            ...PERIODS.map(([v, a, b]) => ({ value: v, label: `${a}–${b}` }))] },
+        { type: 'check', key: 'hasProject', label: () => t('tb.t.hasProject') },
+      ],
+      onChange: render,
+    });
+
+    function matches(r) {
+      const { q, city, period, hasProject } = tb.state;
+      const per = PERIODS.find(([v]) => v === period);
+      return (active === 'all' || r.type === active)
+        && (city === 'all' || (city === 'other' ? r.city && !MAIN_CITIES.includes(r.city) : r.city === city))
+        && (!per || (r.year && r.year >= per[1] && r.year <= per[2]))
+        && (!hasProject || r.project)
+        && tbMatch(`${r.issuer} ${r.address || ''} ${r.city || ''} ${r.work.pl} ${r.work[LANG] || ''}`, q);
+    }
+
+    function render() {
+      const count = (ty) => ty === 'all' ? REFERENCES.length : REFERENCES.filter((r) => r.type === ty).length;
+      bar.innerHTML = ['all', ...TYPES].map((ty) =>
+        `<button data-t="${ty}" aria-pressed="${ty === active}">${t(ty === 'all' ? 'ref.all' : 'ref.type.' + ty)}<sup>${count(ty)}</sup></button>`).join('');
+      const list = REFERENCES.filter(matches).sort(SORTS[tb.state.sort]);
+      grid.innerHTML = list.length ? list.map((r) => refCard(r)).join('') : `<p class="grid-empty">${t('tb.none')}</p>`;
+      tb.setStatus(t('tb.showing', { n: list.length, total: REFERENCES.length }));
+    }
+
+    bindRefCards(grid);
+    bar.addEventListener('click', (e) => {
+      const b = e.target.closest('button'); if (!b) return;
+      active = b.dataset.t; render();
+    });
+    onLang(() => { tb.render(); render(); });
+  </script>
+</body>
+</html>

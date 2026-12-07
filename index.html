@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sawrem — Rewitalizacja zabytkowych budynków, Wrocław</title>
+  <meta name="description" content="Przedsiębiorstwo Budowlane Sawrem — kompleksowe remonty zabytkowych kamienic i obiektów użyteczności publicznej we Wrocławiu i na Dolnym Śląsku od 1996 roku.">
+  <link rel="icon" href="assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap&subset=latin-ext" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-title="title.home">
+  <main>
+    <!-- Full-screen hero: the big animated logo over a self-drawing building; the page title lives in "O nas" below -->
+    <header class="page-head has-logo">
+      <!-- Background: a tenement facade that draws itself on a loop (build.js) -->
+      <div class="hero-build" id="hero-build" aria-hidden="true"></div>
+      <div class="head-logo" id="head-logo" aria-hidden="true"></div>
+      <a class="scroll-cue" href="#o-nas"><span data-i18n="hero.scroll">Przewiń</span><i></i></a>
+    </header>
+
+    <!-- "O nas": each part fades/rises in as it scrolls into view (.reveal, staggered by --d) -->
+    <section class="split about" id="o-nas" data-reveal-group>
+      <h2 class="reveal" data-i18n="co.about">O nas</h2>
+      <div>
+        <h1 class="about-title reveal" style="--d:.1s" data-i18n="co.h1">Od 1996<br>na rynku budowlanym</h1>
+        <span class="about-rule reveal" style="--d:.45s" aria-hidden="true"></span>
+        <p class="lead reveal" style="--d:.55s" data-i18n="co.lead">Specjalizujemy się w kompleksowych remontach zabytkowych budynków mieszkalnych i obiektów użyteczności publicznej oraz w budowie domów mieszkalnych.</p>
+        <div class="about-cols">
+          <p class="reveal" style="--d:.75s" data-i18n="co.p1">Za nasze realizacje otrzymaliśmy wiele pozytywnych opinii potwierdzonych referencjami. Posiadamy niezbędne doświadczenie, umiejętności organizacyjne oraz zaplecze sprzętowe. W szeregach firmy znajdują się wyspecjalizowani pracownicy budowlani, którzy z zaangażowaniem podejmują stawiane przed nimi zadania.</p>
+          <p class="reveal" style="--d:.9s" data-i18n="co.p2">Znajomość rynku producentów materiałów i technologii budowlanych pozwala nam świadczyć usługi najwyższej jakości. Współpracujemy tylko z wiarygodnymi i sprawdzonymi dostawcami.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="photo-band" id="photo-band"></div>
+
+    <section class="split">
+      <h2 data-i18n="co.scope">Zakres działalności</h2>
+      <div>
+        <p class="lead" data-i18n="co.scopeLead">Kompleksowe remonty obiektów zabytkowych.</p>
+        <ul class="scope" id="scope"></ul>
+      </div>
+    </section>
+
+    <section class="split">
+      <h2 data-i18n="co.tech">Technologie i produkty, których używamy</h2>
+      <div>
+        <p class="lead" data-i18n="co.techLead">Pracujemy na sprawdzonych systemach renowacyjnych.</p>
+        <div class="brands" id="brands"></div>
+      </div>
+    </section>
+
+    <section class="split">
+      <h2 data-i18n="co.build">Budownictwo</h2>
+      <div>
+        <p class="lead" data-i18n="co.buildLead">Budowa domów mieszkalnych wraz z infrastrukturą towarzyszącą.</p>
+      </div>
+    </section>
+
+    <section class="cta">
+      <h2 data-i18n="co.cta">Zobacz nasze<br>realizacje</h2>
+      <a class="btn" href="realizacje.html" data-i18n="co.ctaBtn">Realizacje →</a>
+    </section>
+  </main>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/logo.js"></script>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/build.js"></script>
+  <script>
+    // Rotating photo band: crossfades through a few projects every 6s with a slow zoom,
+    // a caption linking to the project, and a thin yellow progress line.
+    (() => {
+      const PICKS = [ // [project slug, photo index]
+        ['chalubinskiego4', 2], ['ministerstwofinansow', 0], ['szewska47', 0], ['mirsk', 0],
+        ['rynek2', 0], ['kazimierza39', 0], ['grodzka5', 0],
+      ];
+      const INTERVAL = 6000;
+      const slides = PICKS.map(([slug, n]) => ({ p: PROJECTS.find((x) => x.slug === slug), n }));
+      const band = document.getElementById('photo-band');
+      band.innerHTML = slides.map((s, i) =>
+        `<div class="slide${i === 0 ? ' active' : ''}"><img src="${photoUrl(s.p, s.n)}" alt="" ${i ? 'loading="lazy"' : ''}></div>`).join('') +
+        `<a class="band-caption" href="#"><small></small><strong></strong></a>
+         <div class="band-progress" style="--dur:${INTERVAL}ms"><span></span></div>`;
+      const els = band.querySelectorAll('.slide');
+      const cap = band.querySelector('.band-caption');
+      const bar = band.querySelector('.band-progress span');
+      let i = 0;
+
+      function caption() {
+        const { p } = slides[i];
+        cap.href = `projekt.html?p=${p.slug}`;
+        cap.querySelector('small').textContent = t('band.label');
+        cap.querySelector('strong').textContent = `${pName(p)}, ${pCity(p)}`;
+      }
+      function restartBar() { bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = ''; }
+      function go(next) {
+        els[i].classList.remove('active');
+        i = (next + slides.length) % slides.length;
+        els[i].classList.add('active');
+        cap.classList.add('swap');
+        setTimeout(() => { caption(); cap.classList.remove('swap'); }, 350);
+        restartBar();
+      }
+      onLang(caption);
+
+      // Respect reduced motion: show one still photo, no rotation
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) { band.classList.add('still'); return; }
+      let timer = setInterval(() => go(i + 1), INTERVAL);
+      // Pause while the mouse is over the band
+      band.addEventListener('mouseenter', () => { clearInterval(timer); band.classList.add('paused'); });
+      band.addEventListener('mouseleave', () => { band.classList.remove('paused'); restartBar(); timer = setInterval(() => go(i + 1), INTERVAL); });
+    })();
+
+    // Background logo in the header: the filled house is swapped for a single stroke
+    // that the CSS animation draws, holds, erases and redraws on a loop.
+    (() => {
+      const holder = document.getElementById('head-logo');
+      holder.innerHTML = SAWREM_LOGO;
+      const house = holder.querySelector('.lg-house');
+      const trace = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      trace.setAttribute('d', 'M-23.35 32.1 L-23.35 -19.7 L0 -31.65 L23.5 -19.7 L23.5 32.1 Z');
+      trace.setAttribute('pathLength', '1');
+      trace.setAttribute('class', 'lg-trace');
+      house.replaceChildren(trace);
+    })();
+
+    // Brand logo strip. The set is repeated so the strip loops without a gap;
+    // only the first set is exposed to screen readers.
+    const BRANDS = [
+      ['keim', 'Keim'], ['caparol', 'Caparol'], ['baumit', 'Baumit'], ['remmers', 'Remmers'], ['webac', 'Webac'],
+    ];
+    const brandSet = (hidden) => BRANDS.map(([file, name]) =>
+      `<span class="brand"${hidden ? ' aria-hidden="true"' : ''}><img src="assets/img/brands/${file}.svg" alt="${hidden ? '' : name}" class="brand-${file}"></span>`).join('');
+    document.getElementById('brands').innerHTML =
+      `<div class="brands-track">${brandSet(false)}${brandSet(true)}</div>` +
+      `<div class="brands-track" aria-hidden="true">${brandSet(true)}${brandSet(true)}</div>`;
+
+    onLang(() => {
+      document.getElementById('scope').innerHTML = t('scope').map(([title, detail], i) =>
+        `<li><span>${String(i + 1).padStart(2, '0')}</span><div>${title}${detail ? `<small>${detail}</small>` : ''}</div></li>`).join('');
+    });
+  </script>
+</body>
+</html>

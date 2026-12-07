@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Realizacja — Sawrem</title>
+  <link rel="icon" href="assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap&subset=latin-ext" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <main id="project"></main>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/references.js"></script>
+  <script src="assets/js/logo.js"></script>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script>
+    const slug = new URLSearchParams(location.search).get('p');
+    const i = Math.max(0, PROJECTS.findIndex((p) => p.slug === slug));
+    const p = PROJECTS[i];
+    const prev = PROJECTS[(i - 1 + PROJECTS.length) % PROJECTS.length];
+    const next = PROJECTS[(i + 1) % PROJECTS.length];
+    const photos = p.flags.map((_, n) => photoUrl(p, n));
+    const refs = REFERENCES.filter((r) => r.project === p.slug); // letters about this project
+
+    onLang(() => {
+      document.title = `${pName(p)}, ${pCity(p)} — Sawrem`;
+      document.getElementById('project').innerHTML = `
+        <section class="project-hero">
+          <img src="${photos[0]}" alt="${pName(p)}, ${pCity(p)}">
+          <div class="caption">
+            <div class="city">${pCity(p)}</div>
+            <h1>${pName(p)}</h1>
+          </div>
+        </section>
+
+        <section class="facts">
+          <div><small>${t('p.location')}</small>${pCity(p)}</div>
+          <div><small>${t('p.type')}</small>${t('p.typeVal')}</div>
+          <div><small>${t('p.scope')}</small>${t('p.scopeVal')}</div>
+          <div><small>${t('p.photos')}</small>${photos.length}</div>
+        </section>
+
+        <section class="split">
+          <h2>${t('p.about')}</h2>
+          <div>
+            <p class="lead">${t('p.lead', { name: pName(p), city: pCity(p) })}</p>
+            <p>${t('p.placeholder')}</p>
+          </div>
+        </section>
+
+        ${refs.length ? `<section class="split">
+          <h2>${t('p.refs')}</h2>
+          <div>
+            <p class="lead">${t('p.refsLead')}</p>
+            <div class="proj-refs">${refs.map((r) => refCard(r, true)).join('')}</div>
+          </div>
+        </section>` : ''}
+
+        <section class="gallery">
+          ${photos.map((src, n) => `<button data-n="${n}" aria-label="${t('p.photo')} ${n + 1}"><img src="${src}" alt="" loading="lazy"></button>`).join('')}
+        </section>
+
+        <nav class="pager">
+          <a href="projekt.html?p=${prev.slug}"><small>${t('p.prev')}</small><strong>${pName(prev)}</strong></a>
+          <a href="projekt.html?p=${next.slug}"><small>${t('p.next')}</small><strong>${pName(next)}</strong></a>
+        </nav>
+
+        <section class="cta">
+          <p class="eyebrow">${t('cta.refEyebrow')}</p>
+          <h2>${t('cta.refH2')}</h2>
+          <a class="btn" href="referencje.html">${t('cta.refBtn')}</a>
+        </section>`;
+    });
+
+    bindRefCards(document.getElementById('project'));
+    document.getElementById('project').addEventListener('click', (e) => {
+      const b = e.target.closest('.gallery button'); if (b) lightbox.open(photos, +b.dataset.n);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+SAWREM – strona internetowa / website
+=====================================
+
+PL: Rozpakuj cały folder, a następnie kliknij dwukrotnie plik "index.html".
+    Strona otworzy się w przeglądarce (Chrome, Edge, Safari, Firefox).
+    Potrzebne jest połączenie z internetem (zdjęcia, czcionki).
+
+EN: Unzip the whole folder, then double-click "index.html".
+    The site opens in your web browser (Chrome, Edge, Safari, Firefox).
+    An internet connection is needed (photos and fonts load online).
+
+Tip: don't open index.html straight from inside the zip preview –
+extract ("Extract all" on Windows) first, otherwise the styles won't load.
