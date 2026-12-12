@@ -59,7 +59,7 @@
     const nav = document.querySelector('.filters');
 
     // Heritage / contemporary: chosen from the two cards (or the switch in the filter bar),
-    // remembered in the address (?typ=zabytkowe / ?typ=wspolczesne) so links and Back keep it.
+    // kept in the address (?typ=zabytkowe / ?typ=wspolczesne) so the Back button returns to it.
     const KINDS = { heritage: { param: 'zabytkowe' }, modern: { param: 'wspolczesne' } };
     // Line drawings on the two cards: a classic tenement and a modern building
     const KIND_ICONS = {
@@ -83,7 +83,13 @@
       </svg>`,
     };
     const fromParam = (v) => Object.keys(KINDS).find((k) => KINDS[k].param === v) || null;
-    let kind = fromParam(new URLSearchParams(location.search).get('typ'));
+    // Nothing is shown until the visitor picks a type. The pick is only restored when they come
+    // back (Back button from a project page); a fresh visit, reload or shared link starts blank.
+    const cameBack = performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
+    let kind = cameBack ? fromParam(new URLSearchParams(location.search).get('typ')) : null;
+    if (!kind && new URLSearchParams(location.search).has('typ')) {
+      const url = new URL(location.href); url.searchParams.delete('typ'); history.replaceState(null, '', url);
+    }
     const inKind = () => PROJECTS.filter((p) => p.kind === kind);
 
     // City filter (in the Sort & filter panel) — main cities by name, the rest under "other".
