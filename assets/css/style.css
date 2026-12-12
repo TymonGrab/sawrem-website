@@ -788,11 +788,13 @@ html.lenis, html.lenis body { height: auto; }
   height: clamp(320px, 52vh, 560px); background: var(--bg-2);
   transition: height .7s cubic-bezier(.65,0,.35,1);
 }
-.kind-card img {
-  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
-  filter: grayscale(1) brightness(.55); transform: scale(1.02);
-  transition: filter .6s ease, transform 1.2s cubic-bezier(.2,.7,.2,1);
+.kind-icon {                                       /* line drawing on the right of the card */
+  position: absolute; right: 4%; top: 50%; height: 64%; width: auto; aspect-ratio: 1;
+  translate: 0 -50%; fill: none; stroke: #f2f0ec; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
+  vector-effect: non-scaling-stroke; opacity: .55;
+  transition: stroke .5s ease, opacity .5s ease, scale .9s cubic-bezier(.2,.7,.2,1), height .7s cubic-bezier(.65,0,.35,1);
 }
+.kind-icon * { vector-effect: non-scaling-stroke; }
 .kind-card::after {                                  /* yellow bar that marks the chosen type */
   content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 4px;
   background: var(--accent); transform: scaleX(0); transform-origin: 0 50%;
@@ -801,7 +803,6 @@ html.lenis, html.lenis body { height: auto; }
 .kind-body {
   position: absolute; inset: auto 0 0 0; padding: 32px 36px;
   display: flex; flex-direction: column; gap: 8px;
-  background: linear-gradient(to top, rgba(0,0,0,.75), rgba(0,0,0,0));
 }
 .kind-n { font-family: var(--label); font-size: 12px; letter-spacing: .24em; color: var(--accent); }
 .kind-card strong {
@@ -814,15 +815,16 @@ html.lenis, html.lenis body { height: auto; }
   margin-top: 10px; align-self: flex-start; border-bottom: 1px solid currentColor; padding-bottom: 3px;
   transition: letter-spacing .35s, color .35s;
 }
-.kind-card:hover img, .kind-card:focus-visible img, .kind-card.active img { filter: grayscale(0) brightness(.7); transform: scale(1.06); }
+.kind-card:hover .kind-icon, .kind-card:focus-visible .kind-icon, .kind-card.active .kind-icon { stroke: var(--accent); opacity: 1; scale: 1.04; }
 .kind-card:hover em, .kind-card:focus-visible em { letter-spacing: .28em; color: var(--accent); }
 .kind-card.active::after { transform: scaleX(1); }
 /* After choosing: a compact band */
 .kind-pick.chosen .kind-card { height: clamp(150px, 24vh, 230px); }
 .kind-pick.chosen .kind-card small, .kind-pick.chosen .kind-card em { display: none; }
 .kind-pick.chosen .kind-card strong { font-size: calc(clamp(28px, 3vw, 44px) * var(--hs)); }
-.kind-pick.chosen .kind-card:not(.active) img { filter: grayscale(1) brightness(.35); }
-.kind-pick.chosen .kind-card:not(.active):hover img { filter: grayscale(.3) brightness(.6); }
+.kind-pick.chosen .kind-card:not(.active) > * { opacity: .5; transition: opacity .5s ease; }
+.kind-pick.chosen .kind-card:not(.active):hover > * { opacity: 1; }
+.kind-pick.chosen .kind-icon { height: 80%; }
 .kind-pick.chosen .kind-card.active em { display: none; }
 .projects { padding-top: 40px; }
 
@@ -843,6 +845,8 @@ html.lenis, html.lenis body { height: auto; }
   .kind-pick { padding: 36px 16px 0; }
   .kind-cards { grid-template-columns: 1fr; }
   .kind-card { height: clamp(220px, 34vh, 300px); }
+  .kind-icon { top: 16px; translate: none; height: 30%; right: 16px; }
+  .kind-pick.chosen .kind-icon { top: 50%; translate: 0 -50%; height: 74%; }
   .kind-body { padding: 22px 20px; }
   .kind-pick.chosen .kind-card { height: 110px; }
   .kind-switch { width: 100%; padding: 0 0 12px; border-right: 0; border-bottom: 1px solid var(--line); }

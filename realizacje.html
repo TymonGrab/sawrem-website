@@ -60,8 +60,28 @@
 
     // Heritage / contemporary: chosen from the two cards (or the switch in the filter bar),
     // remembered in the address (?typ=zabytkowe / ?typ=wspolczesne) so links and Back keep it.
-    const KINDS = { heritage: { param: 'zabytkowe', cover: ['rynek2', 0] },
-                    modern: { param: 'wspolczesne', cover: ['hallera3', 0] } };
+    const KINDS = { heritage: { param: 'zabytkowe' }, modern: { param: 'wspolczesne' } };
+    // Line drawings on the two cards: a classic tenement and a modern building
+    const KIND_ICONS = {
+      heritage: `<svg class="kind-icon" viewBox="0 0 200 200" aria-hidden="true">
+        <path d="M10 190 H190"/>
+        <path d="M30 70 L100 28 L170 70 Z"/><circle cx="100" cy="56" r="7"/>
+        <path d="M36 78 H164"/><path d="M40 78 V190 M160 78 V190"/>
+        <path d="M60 118 V100 A8 8 0 0 1 76 100 V118 Z M92 118 V100 A8 8 0 0 1 108 100 V118 Z M124 118 V100 A8 8 0 0 1 140 100 V118 Z"/>
+        <path d="M40 128 H160"/>
+        <path d="M60 166 V148 A8 8 0 0 1 76 148 V166 Z M124 166 V148 A8 8 0 0 1 140 148 V166 Z"/>
+        <path d="M89 190 V160 A11 11 0 0 1 111 160 V190"/><path d="M82 184 H118"/>
+      </svg>`,
+      modern: `<svg class="kind-icon" viewBox="0 0 200 200" aria-hidden="true">
+        <path d="M10 190 H190"/>
+        <path d="M46 30 H130"/><path d="M56 30 V190 M120 30 V190"/>
+        <path d="M56 50 H120 M56 70 H120 M56 90 H120 M56 110 H120 M56 130 H120 M56 150 H120 M56 170 H120"/>
+        <path d="M72 30 V170 M88 30 V170 M104 30 V170"/>
+        <path d="M120 100 H180 M176 100 V190"/>
+        <path d="M128 114 H168 V126 H128 Z M128 140 H168 V152 H128 Z"/>
+        <path d="M146 190 V166 H164 V190"/><path d="M30 190 V172"/><circle cx="30" cy="162" r="10"/>
+      </svg>`,
+    };
     const fromParam = (v) => Object.keys(KINDS).find((k) => KINDS[k].param === v) || null;
     let kind = fromParam(new URLSearchParams(location.search).get('typ'));
     const inKind = () => PROJECTS.filter((p) => p.kind === kind);
@@ -131,12 +151,11 @@
 
     // The two cards, the switch in the filter bar and the city list all follow the chosen type
     function renderKind() {
-      document.getElementById('kind-cards').innerHTML = Object.entries(KINDS).map(([k, { cover }]) => {
-        const p = PROJECTS.find((x) => x.slug === cover[0]);
+      document.getElementById('kind-cards').innerHTML = Object.keys(KINDS).map((k) => {
         const n = PROJECTS.filter((x) => x.kind === k).length;
         return `
           <button class="kind-card${k === kind ? ' active' : ''}" data-kind="${k}" aria-pressed="${k === kind}">
-            <img src="${photoUrl(p, cover[1])}" alt="" loading="lazy">
+            ${KIND_ICONS[k]}
             <span class="kind-body">
               <span class="kind-n">${String(n).padStart(2, '0')}</span>
               <strong>${t('kind.' + k)}</strong>
