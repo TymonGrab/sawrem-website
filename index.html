@@ -68,18 +68,24 @@
   <script src="assets/js/i18n.js"></script>
   <script src="assets/js/main.js"></script>
   <script>
-    // Rotating photo band: crossfades through a few projects every 6s with a slow zoom,
-    // a caption linking to the project, and a thin yellow progress line.
+    // Rotating photo band: crossfades through photos every 6s with a slow zoom,
+    // a caption naming the place, and a thin yellow progress line.
     (() => {
-      const PICKS = [ // [project slug, photo index]
-        ['chalubinskiego4', 2], ['ministerstwofinansow', 0], ['szewska47', 0], ['mirsk', 0],
-        ['rynek2', 0], ['kazimierza39', 0], ['grodzka5', 0],
-      ];
+      // Photos from Sawrem's own archive (assets/img/band), in turn from the four sites.
+      // `place` is the caption; `project` links the caption to that project's page, if it has one.
+      const PLACES = {
+        swidnica: { pl: 'Teatr Miejski i Ratusz, Świdnica', en: 'Town theatre and town hall, Świdnica', de: 'Stadttheater und Rathaus, Świdnica' },
+        podwale: { pl: 'Podwale 75, Wrocław', project: 'podwale75' },
+        jawor: { pl: 'Ratusz, Jawor', en: 'Town hall, Jawor', de: 'Rathaus, Jawor' },
+        klodzko: { pl: 'Klasztor Franciszkanów, Kłodzko', en: 'Franciscan monastery, Kłodzko', de: 'Franziskanerkloster, Kłodzko' },
+      };
+      const slides = ['swidnica-1', 'podwale-1', 'jawor-1', 'klodzko-1', 'swidnica-2', 'podwale-2',
+        'jawor-2', 'klodzko-2', 'swidnica-3', 'podwale-3', 'jawor-3', 'swidnica-4']
+        .map((f) => ({ src: `assets/img/band/${f}.jpg`, place: PLACES[f.split('-')[0]] }));
       const INTERVAL = 6000;
-      const slides = PICKS.map(([slug, n]) => ({ p: PROJECTS.find((x) => x.slug === slug), n }));
       const band = document.getElementById('photo-band');
       band.innerHTML = slides.map((s, i) =>
-        `<div class="slide${i === 0 ? ' active' : ''}"><img src="${photoUrl(s.p, s.n)}" alt="" ${i ? 'loading="lazy"' : ''}></div>`).join('') +
+        `<div class="slide${i === 0 ? ' active' : ''}"><img src="${s.src}" alt="" ${i ? 'loading="lazy"' : ''}></div>`).join('') +
         `<a class="band-caption" href="#"><small></small><strong></strong></a>
          <div class="band-progress" style="--dur:${INTERVAL}ms"><span></span></div>`;
       const els = band.querySelectorAll('.slide');
@@ -88,10 +94,10 @@
       let i = 0;
 
       function caption() {
-        const { p } = slides[i];
-        cap.href = `projekt.html?p=${p.slug}`;
+        const { place } = slides[i];
+        if (place.project) cap.href = `projekt.html?p=${place.project}`; else cap.removeAttribute('href');
         cap.querySelector('small').textContent = t('band.label');
-        cap.querySelector('strong').textContent = `${pName(p)}, ${pCity(p)}`;
+        cap.querySelector('strong').textContent = place[LANG] || place.pl;
       }
       function restartBar() { bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = ''; }
       function go(next) {
