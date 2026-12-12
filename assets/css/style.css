@@ -750,7 +750,6 @@ body { font-weight: 300; }
 .split h2 { font-size: clamp(15px, 1.3vw, 18px); letter-spacing: .24em; }
 .tile .label em { font-size: 12px; }
 .eyebrow { letter-spacing: .16em; font-size: 12px; }
-.intro .eyebrow { max-width: none; } /* the paragraph width limit shouldn't wrap this one-liner */
 
 
 /* Lenis smooth scrolling (rules from lenis.css, minus the one that blocks clicks in iframes

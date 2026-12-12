@@ -16,7 +16,6 @@ const I18N = {
     'addr': 'ul. Grota Roweckiego 115 B<br>52-232 Wrocław',
     'taxid': 'NIP',
 
-    'home.eyebrow': 'Przedsiębiorstwo budowlane · od 1996',
     'home.h1': 'Przywracamy<br>kamienicom<br>dawny blask',
     'home.lead': 'Kompleksowe remonty zabytkowych budynków mieszkalnych i obiektów użyteczności publicznej — od dachu i elewacji po izolacje fundamentów. Wrocław, Dolny Śląsk i cała Polska.',
     'stat.years': 'lat na rynku', 'stat.projects': 'realizacje', 'stat.refs': 'referencji',
@@ -60,7 +59,7 @@ const I18N = {
       ['Instalacje', 'niskoprądowe, elektryczne, c.o., gazowe i sanitarne'],
     ],
 
-    'ref.eyebrow': 'Referencje', 'ref.h1': '50 listów<br>referencyjnych',
+    'ref.h1': '50 listów<br>referencyjnych',
     'ref.lead': 'Opinie zarządców nieruchomości, instytucji publicznych i firm, dla których pracowaliśmy — od 1999 roku. <span class="hint">Kliknij, aby powiększyć.</span>',
     'ref.item': 'Referencja',
     'tb.button': 'Sortuj i filtruj', 'tb.sort': 'Sortuj według', 'tb.search': 'Szukaj', 'tb.clear': 'Wyczyść filtry',
@@ -76,7 +75,7 @@ const I18N = {
     'ref.type.instytucja': 'Instytucje', 'ref.type.firma': 'Firmy', 'ref.type.inna': 'Inne',
     'ref.letter': 'List referencyjny', 'ref.issuer': 'Wystawca', 'ref.building': 'Obiekt',
     'ref.work': 'Zakres prac', 'ref.year': 'Rok', 'ref.project': 'Zobacz realizację →',
-    'ct.eyebrow': 'Kontakt', 'ct.h1': 'Porozmawiajmy',
+    'ct.h1': 'Kontakt',
     'ct.company': 'Firma', 'ct.address': 'Adres', 'ct.phone': 'Telefon', 'ct.email': 'E-mail',
 
     'lb.close': 'Zamknij ✕', 'lb.prev': '← Poprz.', 'lb.next': 'Nast. →', 'lb.label': 'Galeria',
@@ -95,7 +94,6 @@ const I18N = {
     'addr': 'ul. Grota Roweckiego 115 B<br>52-232 Wrocław, Poland',
     'taxid': 'Tax ID (NIP)',
 
-    'home.eyebrow': 'Construction company · since 1996',
     'home.h1': 'Bringing<br>historic buildings<br>back to life',
     'home.lead': 'Complete renovation of historic residential and public buildings — from roofs and façades to foundation waterproofing. Wrocław, Lower Silesia and all across Poland.',
     'stat.years': 'years in business', 'stat.projects': 'projects', 'stat.refs': 'references',
@@ -139,7 +137,7 @@ const I18N = {
       ['Building services', 'low-voltage, electrical, heating, gas and plumbing'],
     ],
 
-    'ref.eyebrow': 'References', 'ref.h1': '50 letters<br>of reference',
+    'ref.h1': '50 letters<br>of reference',
     'ref.lead': 'Feedback from the property managers, public institutions and companies we have worked for since 1999. <span class="hint">Click a letter to enlarge it</span> — the letters themselves are in Polish.',
     'ref.item': 'Reference',
     'tb.button': 'Sort & filter', 'tb.sort': 'Sort by', 'tb.search': 'Search', 'tb.clear': 'Clear filters',
@@ -155,7 +153,7 @@ const I18N = {
     'ref.type.instytucja': 'Institutions', 'ref.type.firma': 'Companies', 'ref.type.inna': 'Other',
     'ref.letter': 'Letter of reference', 'ref.issuer': 'From', 'ref.building': 'Building',
     'ref.work': 'Work carried out', 'ref.year': 'Year', 'ref.project': 'See the project →',
-    'ct.eyebrow': 'Contact', 'ct.h1': 'Let’s talk',
+    'ct.h1': 'Contact',
     'ct.company': 'Company', 'ct.address': 'Address', 'ct.phone': 'Phone', 'ct.email': 'Email',
 
     'lb.close': 'Close ✕', 'lb.prev': '← Prev', 'lb.next': 'Next →', 'lb.label': 'Gallery',
@@ -174,7 +172,6 @@ const I18N = {
     'addr': 'ul. Grota Roweckiego 115 B<br>52-232 Wrocław, Polen',
     'taxid': 'Steuer-Nr. (NIP)',
 
-    'home.eyebrow': 'Bauunternehmen · seit 1996',
     'home.h1': 'Altbauten<br>in neuem<br>Glanz',
     'home.lead': 'Umfassende Sanierung historischer Wohn- und öffentlicher Gebäude — vom Dach über die Fassade bis zur Abdichtung der Fundamente. Wrocław, Niederschlesien und ganz Polen.',
     'stat.years': 'Jahre am Markt', 'stat.projects': 'Projekte', 'stat.refs': 'Referenzen',
@@ -218,7 +215,7 @@ const I18N = {
       ['Haustechnik', 'Schwachstrom, Elektro, Heizung, Gas und Sanitär'],
     ],
 
-    'ref.eyebrow': 'Referenzen', 'ref.h1': '50<br>Referenz&shy;schreiben',
+    'ref.h1': '50<br>Referenz&shy;schreiben',
     'ref.lead': 'Stimmen von Hausverwaltungen, öffentlichen Einrichtungen und Unternehmen, für die wir seit 1999 gearbeitet haben. <span class="hint">Zum Vergrößern anklicken</span> — die Schreiben selbst sind auf Polnisch.',
     'ref.item': 'Referenz',
     'tb.button': 'Sortieren & filtern', 'tb.sort': 'Sortieren nach', 'tb.search': 'Suchen', 'tb.clear': 'Filter zurücksetzen',
@@ -234,7 +231,7 @@ const I18N = {
     'ref.type.instytucja': 'Einrichtungen', 'ref.type.firma': 'Unternehmen', 'ref.type.inna': 'Andere',
     'ref.letter': 'Referenzschreiben', 'ref.issuer': 'Aussteller', 'ref.building': 'Objekt',
     'ref.work': 'Ausgeführte Arbeiten', 'ref.year': 'Jahr', 'ref.project': 'Zum Projekt →',
-    'ct.eyebrow': 'Kontakt', 'ct.h1': 'Sprechen wir',
+    'ct.h1': 'Kontakt',
     'ct.company': 'Firma', 'ct.address': 'Adresse', 'ct.phone': 'Telefon', 'ct.email': 'E-Mail',
 
     'lb.close': 'Schließen ✕', 'lb.prev': '← Zurück', 'lb.next': 'Weiter →', 'lb.label': 'Galerie',
