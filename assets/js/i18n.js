@@ -25,7 +25,6 @@ const I18N = {
     'cta.h2': 'Porozmawiajmy<br>o Twoim projekcie',
     'cta.btn': 'Kontakt →',
     'band.label': 'Z naszych realizacji',
-    'grid.ctaH': 'Twój<br>projekt?', 'grid.ctaSub': 'Porozmawiajmy →',
     'cta.refEyebrow': '50 listów referencyjnych',
     'cta.refH2': 'Zobacz, co mówią<br>o nas klienci',
     'cta.refBtn': 'Referencje →',
@@ -114,7 +113,6 @@ const I18N = {
     'cta.h2': 'Let’s talk<br>about your project',
     'cta.btn': 'Contact →',
     'band.label': 'From our projects',
-    'grid.ctaH': 'Your<br>project?', 'grid.ctaSub': 'Let’s talk →',
     'cta.refEyebrow': '50 letters of reference',
     'cta.refH2': 'See what our<br>clients think of us',
     'cta.refBtn': 'References →',
@@ -203,7 +201,6 @@ const I18N = {
     'cta.h2': 'Sprechen wir<br>über Ihr Projekt',
     'cta.btn': 'Kontakt →',
     'band.label': 'Aus unseren Projekten',
-    'grid.ctaH': 'Ihr<br>Projekt?', 'grid.ctaSub': 'Sprechen wir →',
     'cta.refEyebrow': '50 Referenzschreiben',
     'cta.refH2': 'Was unsere<br>Kunden sagen',
     'cta.refBtn': 'Referenzen →',
@@ -277,6 +274,10 @@ const NAME_I18N = {
   ministerstwofinansow: { en: 'Ministry of Finance', de: 'Finanzministerium' },
   cieplicka34a: { en: 'Cieplicka 34 — building A', de: 'Cieplicka 34 — Gebäude A' },
   cieplicka34b: { en: 'Cieplicka 34 — building B', de: 'Cieplicka 34 — Gebäude B' },
+  'basen-jawor': { en: '“Słowianka” indoor pool', de: 'Hallenbad „Słowianka“' },
+  'zlobek-siechnice': { en: 'Municipal nursery', de: 'Städtische Kinderkrippe' },
+  'basen-brzegdolny': { en: 'Aquasport swimming pool', de: 'Schwimmhalle Aquasport' },
+  'policja-jeleniagora': { en: 'Police building', de: 'Polizeigebäude' },
 };
 const CITY_I18N = { Warszawa: { en: 'Warsaw', de: 'Warschau' } };
 

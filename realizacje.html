@@ -22,7 +22,7 @@
         <p data-i18n="home.lead">Kompleksowe remonty zabytkowych budynków mieszkalnych i obiektów użyteczności publicznej — od dachu i elewacji po izolacje fundamentów. Wrocław, Dolny Śląsk i cała Polska.</p>
         <div class="stats">
           <div>30<small data-i18n="stat.years">lat na rynku</small></div>
-          <div>44<small data-i18n="stat.projects">realizacje</small></div>
+          <div>48<small data-i18n="stat.projects">realizacje</small></div>
           <div>50<small data-i18n="stat.refs">referencji</small></div>
         </div>
       </div>
@@ -115,38 +115,11 @@
           && (!hasRef || p.refCount > 0)
           && tbMatch(`${p.name} ${pName(p)} ${p.city} ${pCity(p)}`, q));
         if (!tile.hidden) shown++;
-        grid.insertBefore(tile, grid.querySelector('.tile-cta')); // re-order to match the sort
+        grid.appendChild(tile); // re-order to match the sort
       });
       grid.querySelector('.grid-empty')?.remove();
       if (!shown) grid.insertAdjacentHTML('afterbegin', `<p class="grid-empty">${t('tb.none')}</p>`);
       tb.setStatus(t('tb.showing', { n: shown, total }));
-      layoutCta();
-    }
-
-    // The "Your project?" tile stretches across whatever is left of the last row,
-    // or takes a full row of its own when the photos fill the grid exactly.
-    function layoutCta() {
-      const cta = grid.querySelector('.tile-cta');
-      if (!cta) return;
-      const cols = getComputedStyle(grid).gridTemplateColumns.split(' ').length;
-      const shown = grid.querySelectorAll('.tile:not(.tile-cta):not([hidden])').length;
-      const span = cols - (shown % cols) || cols;
-      cta.style.gridColumn = `span ${span}`;
-      cta.style.aspectRatio = `${4 * span} / 3`;
-      cta.classList.toggle('wide', span > 1);
-    }
-    addEventListener('resize', layoutCta);
-
-    // Touch screens have no hover, so draw the house once when the tile scrolls into view
-    if (matchMedia('(hover: none)').matches && 'IntersectionObserver' in window) {
-      const io = new IntersectionObserver((entries) => entries.forEach((e) => {
-        if (!e.isIntersecting) return;
-        e.target.classList.remove('draw');
-        void e.target.offsetWidth; // restart the animation
-        e.target.classList.add('draw');
-      }), { threshold: 0.6 });
-      // runs after the grid below is (re)built, so the tile exists
-      window.watchCta = () => { io.disconnect(); const c = grid.querySelector('.tile-cta'); if (c) io.observe(c); };
     }
 
     onLang(() => {
@@ -154,15 +127,9 @@
         <a class="tile" href="projekt.html?p=${p.slug}" data-slug="${p.slug}" data-city="${p.city}">
           <img src="${photoUrl(p, 0)}" alt="${pName(p)}, ${pCity(p)}" loading="lazy">
           <span class="label"><strong>${pName(p)}</strong><em>${pCity(p)}</em></span>
-        </a>`).join('') + `
-        <a class="tile tile-cta" href="kontakt.html">
-          <svg viewBox="-27 -36 54 72" aria-hidden="true"><path pathLength="1" d="M-23.35 32.1 L-23.35 -19.7 L0 -31.65 L23.5 -19.7 L23.5 32.1 Z"/></svg>
-          <strong>${t('grid.ctaH').replace('<br>', ' <br>')}</strong>
-          <em>${t('grid.ctaSub')}</em>
-        </a>`;
+        </a>`).join('');
       renderKind();
       tb.render();
-      window.watchCta?.();
     });
 
     // The two cards, the switch in the filter bar and the city buttons all follow the chosen type

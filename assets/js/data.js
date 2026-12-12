@@ -1,10 +1,16 @@
 // Project data taken from the old sawrem.eu "Realizacje" page.
-// flags: one letter per photo — "n" means the file has a "_new" suffix on the old server.
+// flags: one letter per photo — "n" means the file has a "_new" suffix on the old server,
+// "l" means the photo is stored with this site (assets/img/realizacje/…) instead of on sawrem.eu.
 // Images are still loaded from sawrem.eu for this draft; swap IMG_BASE once they are copied locally.
 
 const IMG_BASE = 'https://www.sawrem.eu/images/';
 
 const PROJECTS = [
+  // Newer jobs from Sawrem's list (budowy aktualiz..xlsx, sheet "Inwestycje - inne"), photos from their archive
+  ['basen-jawor', 'Kryta pływalnia „Słowianka”', 'Jawor', 'llllllll', 2026],
+  ['zlobek-siechnice', 'Żłobek Samorządowy', 'Siechnice', 'llllll', 2025],
+  ['basen-brzegdolny', 'Pływalnia Aquasport', 'Brzeg Dolny', 'lllllllll', 2024],
+  ['policja-jeleniagora', 'Budynek Policji', 'Jelenia Góra', 'llll', 2022],
   ['szajnochy5', 'Plac Solny 12 / Szajnochy 5', 'Wrocław', 'ssss'],
   ['staromiejska3', 'Staromiejska 3', 'Jelenia Góra', 'ssss'],
   ['podwale75', 'Podwale 75', 'Wrocław', 'sssssss'],
@@ -49,22 +55,23 @@ const PROJECTS = [
   ['grabiszynska89', 'Grabiszyńska 89', 'Wrocław', 'nssn'],
   ['dubois11', 'Dubois 11, 13', 'Wrocław', 'nnss'],
   ['bialoskornicza22', 'Białoskórnicza 22/23', 'Wrocław', 'nnnss'],
-].map(([slug, name, city, flags]) => ({ slug, name, city, flags: flags.split('') }));
+].map(([slug, name, city, flags, year]) => ({ slug, name, city, flags: flags.split(''), ...(year && { year }) }));
 
 // Heritage ("obiekt zabytkowy") vs contemporary, from Sawrem's list of jobs (budowy aktualiz..xlsx):
 // every project there is marked as a listed building except these, which were left blank.
-const CONTEMPORARY = ['jaworzynska134', 'hallera3'];
+const CONTEMPORARY = ['jaworzynska134', 'hallera3', 'basen-jawor', 'zlobek-siechnice', 'basen-brzegdolny', 'policja-jeleniagora'];
 PROJECTS.forEach((p) => { p.kind = CONTEMPORARY.includes(p.slug) ? 'modern' : 'heritage'; });
 
 const pad = (i) => String(i).padStart(2, '0');
 
 function photoUrl(p, i) {
   const n = pad(i + 1);
+  if (p.flags[i] === 'l') return `assets/img/realizacje/${p.slug}/${p.slug}_${n}.jpg`;
   return `${IMG_BASE}realizacje/${p.slug}/${p.slug}_${n}${p.flags[i] === 'n' ? '_new' : ''}.jpg`;
 }
 
 function thumbUrl(p, i) {
-  return `${IMG_BASE}realizacje/${p.slug}/mini/${p.slug}_${pad(i + 1)}.jpg`;
+  return `${p.flags[i] === 'l' ? 'assets/img/' : IMG_BASE}realizacje/${p.slug}/mini/${p.slug}_${pad(i + 1)}.jpg`;
 }
 
 const REFERENCE_COUNT = 57;
