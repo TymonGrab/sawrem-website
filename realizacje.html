@@ -28,8 +28,19 @@
       </div>
     </section>
 
-    <nav class="filters" data-i18n-aria="filter.label"><div class="chips" id="chips"></div></nav>
-    <section class="grid" id="grid" data-i18n-aria="nav.projects"></section>
+    <!-- Step 1: the visitor picks heritage or contemporary; the grid below then shows that set -->
+    <section class="kind-pick" id="kind-pick" data-i18n-aria="kind.label">
+      <p class="eyebrow kind-title" data-i18n="kind.pick">Wybierz rodzaj realizacji</p>
+      <div class="kind-cards" id="kind-cards"></div>
+    </section>
+
+    <div class="projects" id="projects" hidden>
+      <nav class="filters" data-i18n-aria="filter.label">
+        <div class="kind-switch" id="kind-switch" role="group" data-i18n-aria="kind.label"></div>
+        <div class="chips" id="chips"></div>
+      </nav>
+      <section class="grid" id="grid" data-i18n-aria="nav.projects"></section>
+    </div>
 
     <section class="cta">
       <p class="eyebrow" data-i18n="cta.refEyebrow">50 listów referencyjnych</p>
@@ -49,11 +60,23 @@
     const nav = document.querySelector('.filters');
     const bar = document.getElementById('chips');
 
-    // City filters — main cities get their own button, the rest go under "other"
+    // Heritage / contemporary: chosen from the two cards (or the switch in the filter bar),
+    // remembered in the address (?typ=zabytkowe / ?typ=wspolczesne) so links and Back keep it.
+    const KINDS = { heritage: { param: 'zabytkowe', cover: ['rynek2', 0] },
+                    modern: { param: 'wspolczesne', cover: ['hallera3', 0] } };
+    const fromParam = (v) => Object.keys(KINDS).find((k) => KINDS[k].param === v) || null;
+    let kind = fromParam(new URLSearchParams(location.search).get('typ'));
+    const inKind = () => PROJECTS.filter((p) => p.kind === kind);
+
+    // City filters — main cities get their own button, the rest go under "other".
+    // Only cities that have projects of the chosen type are offered.
     const MAIN = ['Wrocław', 'Jelenia Góra', 'Łódź'];
     const groupOf = (city) => (MAIN.includes(city) ? city : 'other');
-    const groups = ['all', ...MAIN, 'other'];
-    const count = (g) => g === 'all' ? PROJECTS.length : PROJECTS.filter((p) => groupOf(p.city) === g).length;
+    const count = (g) => g === 'all' ? inKind().length : inKind().filter((p) => groupOf(p.city) === g).length;
+    const groups = () => {
+      const g = [...MAIN, 'other'].filter((x) => count(x) > 0);
+      return g.length > 1 ? ['all', ...g] : ['all'];       // one city only? no point in city buttons
+    };
     let active = 'all';
 
     // Sort & filter panel. "Value" sorts only appear once projects have a cost in data.js.
@@ -84,10 +107,11 @@
       const { q, sort, hasRef } = tb.state;
       bar.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x.dataset.g === active));
       const order = SORTS[sort] ? [...PROJECTS].sort(SORTS[sort]) : PROJECTS;
+      const total = inKind().length;
       let shown = 0;
       order.forEach((p) => {
         const tile = grid.querySelector(`.tile[data-slug="${p.slug}"]`);
-        tile.hidden = !((active === 'all' || groupOf(p.city) === active)
+        tile.hidden = !(p.kind === kind && (active === 'all' || groupOf(p.city) === active)
           && (!hasRef || p.refCount > 0)
           && tbMatch(`${p.name} ${pName(p)} ${p.city} ${pCity(p)}`, q));
         if (!tile.hidden) shown++;
@@ -95,7 +119,7 @@
       });
       grid.querySelector('.grid-empty')?.remove();
       if (!shown) grid.insertAdjacentHTML('afterbegin', `<p class="grid-empty">${t('tb.none')}</p>`);
-      tb.setStatus(t('tb.showing', { n: shown, total: PROJECTS.length }));
+      tb.setStatus(t('tb.showing', { n: shown, total }));
       layoutCta();
     }
 
@@ -121,7 +145,8 @@
         void e.target.offsetWidth; // restart the animation
         e.target.classList.add('draw');
       }), { threshold: 0.6 });
-      onLang(() => { io.disconnect(); io.observe(grid.querySelector('.tile-cta')); });
+      // runs after the grid below is (re)built, so the tile exists
+      window.watchCta = () => { io.disconnect(); const c = grid.querySelector('.tile-cta'); if (c) io.observe(c); };
     }
 
     onLang(() => {
@@ -135,10 +160,54 @@
           <strong>${t('grid.ctaH').replace('<br>', ' <br>')}</strong>
           <em>${t('grid.ctaSub')}</em>
         </a>`;
-      const label = (g) => g === 'all' ? t('filter.all') : g === 'other' ? t('filter.other') : g;
-      bar.innerHTML = groups.map((g) => `<button data-g="${g}">${label(g)}<sup>${count(g)}</sup></button>`).join('');
+      renderKind();
       tb.render();
+      window.watchCta?.();
+    });
+
+    // The two cards, the switch in the filter bar and the city buttons all follow the chosen type
+    function renderKind() {
+      document.getElementById('kind-cards').innerHTML = Object.entries(KINDS).map(([k, { cover }]) => {
+        const p = PROJECTS.find((x) => x.slug === cover[0]);
+        const n = PROJECTS.filter((x) => x.kind === k).length;
+        return `
+          <button class="kind-card${k === kind ? ' active' : ''}" data-kind="${k}" aria-pressed="${k === kind}">
+            <img src="${photoUrl(p, cover[1])}" alt="" loading="lazy">
+            <span class="kind-body">
+              <span class="kind-n">${String(n).padStart(2, '0')}</span>
+              <strong>${t('kind.' + k)}</strong>
+              <small>${t('kind.' + k + 'Sub')}</small>
+              <em>${t('kind.see')}</em>
+            </span>
+          </button>`;
+      }).join('');
+      document.getElementById('kind-switch').innerHTML = Object.keys(KINDS).map((k) =>
+        `<button data-kind="${k}" aria-pressed="${k === kind}">${t('kind.' + k)}</button>`).join('');
+      document.getElementById('kind-pick').classList.toggle('chosen', !!kind);
+      document.getElementById('projects').hidden = !kind;
+      if (!kind) return;
+      if (!groups().includes(active)) active = 'all';
+      const label = (g) => g === 'all' ? t('filter.all') : g === 'other' ? t('filter.other') : g;
+      bar.innerHTML = groups().map((g) => `<button data-g="${g}">${label(g)}<sup>${count(g)}</sup></button>`).join('');
       applyFilter();
+    }
+
+    function choose(k, scroll) {
+      if (k === kind && !scroll) return;
+      kind = k; active = 'all';
+      const url = new URL(location.href); url.searchParams.set('typ', KINDS[k].param);
+      history.replaceState(null, '', url);
+      renderKind();
+      if (scroll) {
+        const target = document.getElementById('projects');
+        window.lenis ? window.lenis.scrollTo(target, { offset: -60 }) : target.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+    document.getElementById('kind-cards').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-kind]'); if (b) choose(b.dataset.kind, true);
+    });
+    document.getElementById('kind-switch').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-kind]'); if (b) choose(b.dataset.kind, false);
     });
 
     bar.addEventListener('click', (e) => {

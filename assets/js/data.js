@@ -51,6 +51,11 @@ const PROJECTS = [
   ['bialoskornicza22', 'Białoskórnicza 22/23', 'Wrocław', 'nnnss'],
 ].map(([slug, name, city, flags]) => ({ slug, name, city, flags: flags.split('') }));
 
+// Heritage ("obiekt zabytkowy") vs contemporary, from Sawrem's list of jobs (budowy aktualiz..xlsx):
+// every project there is marked as a listed building except these, which were left blank.
+const CONTEMPORARY = ['jaworzynska134', 'hallera3'];
+PROJECTS.forEach((p) => { p.kind = CONTEMPORARY.includes(p.slug) ? 'modern' : 'heritage'; });
+
 const pad = (i) => String(i).padStart(2, '0');
 
 function photoUrl(p, i) {

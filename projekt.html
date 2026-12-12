@@ -40,7 +40,7 @@
 
         <section class="facts">
           <div><small>${t('p.location')}</small>${pCity(p)}</div>
-          <div><small>${t('p.type')}</small>${t('p.typeVal')}</div>
+          <div><small>${t('p.type')}</small>${t(p.kind === 'modern' ? 'p.typeValModern' : 'p.typeVal')}</div>
           <div><small>${t('p.scope')}</small>${t('p.scopeVal')}</div>
           <div><small>${t('p.photos')}</small>${photos.length}</div>
         </section>
