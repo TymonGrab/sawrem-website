@@ -157,6 +157,14 @@ main.lang-fade { opacity: 0; }
 @media (max-width: 820px) { .filters { padding: 16px; gap: 12px 18px; } .chips { gap: 6px 18px; } }
 .filters-center { justify-content: center; }
 .filters-center .tb-toggle { margin: 0 auto; }
+/* With the heritage/contemporary switch on the left, the button still sits in the exact middle */
+.filters-center:has(.kind-switch) { display: grid; grid-template-columns: 1fr auto 1fr; }
+.filters-center .kind-switch { justify-self: start; border-right: 0; padding-right: 0; }
+.filters-center .tb-panel { grid-column: 1 / -1; }
+@media (max-width: 820px) {
+  .filters-center:has(.kind-switch) { grid-template-columns: 1fr; justify-items: center; }
+  .filters-center .kind-switch { justify-self: stretch; justify-content: center; }
+}
 
 /* "Sort & filter" toggle (right end of the bar) and its drop-down panel */
 .tb-toggle {
