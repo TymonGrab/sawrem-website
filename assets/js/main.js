@@ -193,7 +193,8 @@ function playIntro() {
   function finish(skip) {
     if (done) return; done = true;
     timers.forEach(clearTimeout);
-    const target = document.querySelector('.site-header .logo svg');
+    // On the home page the intro lands on the big hero logo; elsewhere on the header logo
+    const target = document.querySelector('.head-logo svg') || document.querySelector('.site-header .logo svg');
     const from = svg.getBoundingClientRect();
     const to = target.getBoundingClientRect();
     if (!skip && to.width) {

@@ -128,26 +128,39 @@
       trace.setAttribute('class', 'lg-trace');
       house.replaceChildren(trace);
 
-      // Once the street has finished building for the first time, the big logo glides up into
-      // the hero's top-right corner and stays there, so the lit buildings can be seen in full.
-      // Uses the separate `translate`/`scale` properties so it doesn't clash with the fade-in.
-      function dock(animate) {
-        holder.classList.toggle('no-anim', !animate);
-        holder.style.translate = ''; holder.style.scale = '';     // measure from the centred spot
-        const r = holder.getBoundingClientRect();
-        const hero = holder.closest('.page-head').getBoundingClientRect();
-        const phone = innerWidth <= 820;
-        const width = phone ? Math.min(185, innerWidth * .5) : Math.min(350, Math.max(240, innerWidth * .22));
-        const margin = phone ? 16 : 28;
-        const header = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 72;
-        holder.style.scale = width / r.width;
-        holder.style.translate = `${hero.right - margin - r.right}px ${hero.top + header + (phone ? 16 : 24) - r.top}px`;
-        holder.classList.add('docked');
+      // Hand-off to the navbar: while the big logo is in the hero, the small one in the header is
+      // hidden. When the street finishes building (or the visitor starts scrolling, whichever comes
+      // first) the big logo flies up and shrinks onto the exact spot of the header logo, then the
+      // two cross-fade so it looks like one logo settling into the navbar.
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce) return;                                        // no motion: both logos simply stay
+      document.body.classList.add('hero-logo-on');
+      let docked = false;
+      function dock() {
+        if (docked) return; docked = true;
+        removeEventListener('scroll', onScroll);
+        const target = document.querySelector('.site-header .logo svg');
+        const from = holder.getBoundingClientRect();
+        // Pin it to the screen for the flight so scrolling during the move can't throw it off
+        Object.assign(holder.style, { position: 'fixed', left: `${from.left}px`, top: `${from.top}px`, width: `${from.width}px`, margin: '0', zIndex: '60' });
+        holder.classList.add('docking');
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          const to = target.getBoundingClientRect();
+          holder.style.scale = to.width / from.width;
+          holder.style.translate = `${to.left - from.left}px ${to.top - from.top}px`;
+        }));
+        holder.addEventListener('transitionend', function done(e) {
+          if (e.propertyName !== 'translate') return;
+          holder.removeEventListener('transitionend', done);
+          document.body.classList.remove('hero-logo-on');        // header logo fades in…
+          holder.classList.add('docked');                        // …as the flying one fades out
+        });
       }
-      document.addEventListener('hero:built', () => {
-        dock(true);
-        addEventListener('resize', () => dock(false));
-      }, { once: true });
+      // Page opened already scrolled down (back button, #o-nas link): skip the flight
+      if (scrollY > innerHeight * .5) { docked = true; holder.classList.add('docked'); document.body.classList.remove('hero-logo-on'); return; }
+      const onScroll = () => { if (scrollY > 40) dock(); };
+      addEventListener('scroll', onScroll, { passive: true });
+      document.addEventListener('hero:built', dock, { once: true });
     })();
 
     // Brand logo strip. The set is repeated so the strip loops without a gap;
