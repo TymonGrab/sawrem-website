@@ -13,10 +13,12 @@
 </head>
 <body data-title="title.home">
   <main>
-    <!-- Full-screen hero: the big animated logo over a self-drawing building; the page title lives in "O nas" below -->
+    <!-- Full-screen hero: the big animated logo over a looping film of Sawrem at work; the page title lives in "O nas" below -->
     <header class="page-head has-logo">
-      <!-- Background: a tenement facade that draws itself on a loop (build.js) -->
-      <div class="hero-build" id="hero-build" aria-hidden="true"></div>
+      <!-- Background film (muted, loops). The script below picks the phone or laptop size. -->
+      <div class="hero-video" aria-hidden="true">
+        <video id="hero-video" muted loop playsinline preload="auto" poster="assets/video/hero-poster.jpg"></video>
+      </div>
       <div class="head-logo" id="head-logo" aria-hidden="true"></div>
       <a class="scroll-cue" href="#o-nas"><span data-i18n="hero.scroll">Przewiń</span><i></i></a>
     </header>
@@ -70,7 +72,6 @@
   <script src="assets/js/logo.js"></script>
   <script src="assets/js/i18n.js"></script>
   <script src="assets/js/main.js"></script>
-  <script src="assets/js/build.js"></script>
   <script>
     // Rotating photo band: crossfades through a few projects every 6s with a slow zoom,
     // a caption linking to the project, and a thin yellow progress line.
@@ -114,6 +115,18 @@
       // Pause while the mouse is over the band
       band.addEventListener('mouseenter', () => { clearInterval(timer); band.classList.add('paused'); });
       band.addEventListener('mouseleave', () => { band.classList.remove('paused'); restartBar(); timer = setInterval(() => go(i + 1), INTERVAL); });
+    })();
+
+    // Hero film: the 720p file on phones and slow/data-saving connections, 1080p otherwise.
+    // Reduced-motion visitors just see the still poster frame.
+    (() => {
+      const film = document.getElementById('hero-video');
+      const small = innerWidth <= 820 || navigator.connection?.saveData;
+      film.src = `assets/video/hero-${small ? 720 : 1080}.mp4`;
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      film.play().catch(() => {});                       // muted autoplay; if blocked, the poster stays
+      // Pause while the hero is off screen to save battery and data
+      new IntersectionObserver(([e]) => (e.isIntersecting ? film.play().catch(() => {}) : film.pause())).observe(film);
     })();
 
     // Background logo in the header: the filled house is swapped for a single stroke
@@ -160,7 +173,12 @@
       if (scrollY > innerHeight * .5) { docked = true; holder.classList.add('docked'); document.body.classList.remove('hero-logo-on'); return; }
       const onScroll = () => { if (scrollY > 40) dock(); };
       addEventListener('scroll', onScroll, { passive: true });
-      document.addEventListener('hero:built', dock, { once: true });
+      // …or once the film has been playing for a few seconds
+      const film = document.getElementById('hero-video');
+      film.addEventListener('timeupdate', function t() {
+        if (film.currentTime < 9) return;
+        film.removeEventListener('timeupdate', t); dock();
+      });
     })();
 
     // Brand logo strip. The set is repeated so the strip loops without a gap;
