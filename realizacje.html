@@ -98,13 +98,12 @@
         { type: 'select', key: 'sort', label: () => t('tb.sort'),
           options: () => ['default', 'newest', 'oldest', 'az', 'city', 'photos', ...(hasCost ? ['costHigh', 'costLow'] : [])]
             .map((v) => ({ value: v, label: t('tb.s.' + v) })) },
-        { type: 'check', key: 'hasRef', label: () => t('tb.t.hasRef') },
       ],
       onChange: applyFilter,
     });
 
     function applyFilter() {
-      const { q, sort, hasRef } = tb.state;
+      const { q, sort } = tb.state;
       bar.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x.dataset.g === active));
       const order = SORTS[sort] ? [...PROJECTS].sort(SORTS[sort]) : PROJECTS;
       const total = inKind().length;
@@ -112,7 +111,6 @@
       order.forEach((p) => {
         const tile = grid.querySelector(`.tile[data-slug="${p.slug}"]`);
         tile.hidden = !(p.kind === kind && (active === 'all' || groupOf(p.city) === active)
-          && (!hasRef || p.refCount > 0)
           && tbMatch(`${p.name} ${pName(p)} ${p.city} ${pCity(p)}`, q));
         if (!tile.hidden) shown++;
         grid.appendChild(tile); // re-order to match the sort

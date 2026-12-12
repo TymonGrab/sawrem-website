@@ -217,9 +217,9 @@ main.lang-fade { opacity: 0; }
 .grid-empty { grid-column: 1 / -1; padding: 64px 28px; text-align: center; color: var(--muted); }
 
 /* ---------- Project grid (MK27-style) ---------- */
-/* Yellow divider lines: each photo throws a 2px yellow shadow into the 2px gap around it, so
+/* White divider lines: each photo throws a 2px white shadow into the 2px gap around it, so
    neighbours share one line. The grid clips its outer edge, so lines only appear between photos. */
-.grid, .gallery { --line-w: 2px; --line-c: var(--accent); gap: var(--line-w); overflow: hidden; }
+.grid, .gallery { --line-w: 2px; --line-c: #fff; gap: var(--line-w); overflow: hidden; }
 .tile, .gallery button { box-shadow: 0 0 0 var(--line-w) var(--line-c); }
 
 .grid {
@@ -560,8 +560,6 @@ html[lang="de"] .ref-thumb i::after { content: ' S.'; }
 @media (max-width: 520px) { .ref-grid { grid-template-columns: 1fr; } }
 
 /* References block on a project page */
-.proj-refs { display: flex; flex-wrap: wrap; gap: 16px; }
-.proj-refs .ref-card { border: 1px solid var(--line); width: min(320px, 100%); }
 
 /* ---------- References (old thumbnail grid, unused) ---------- */
 .refs { display: grid; grid-template-columns: repeat(6, 1fr); gap: var(--gap); }
@@ -774,7 +772,7 @@ html.lenis, html.lenis body { height: auto; }
    shrink to a band, the chosen card keeps its colour and a yellow bar, the other one dims. */
 .kind-pick { padding: 56px 28px 0; }
 .kind-title { text-align: center; margin-bottom: 26px; }
-.kind-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: var(--accent); }
+.kind-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: #fff; }
 .kind-card {
   position: relative; overflow: hidden; display: block; text-align: left;
   height: clamp(320px, 52vh, 560px); background: var(--bg-2);

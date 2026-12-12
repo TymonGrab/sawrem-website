@@ -77,14 +77,12 @@ const I18N = {
     'tb.s.default': 'Domyślnie', 'tb.s.newest': 'Najnowsze', 'tb.s.oldest': 'Najstarsze', 'tb.s.az': 'Nazwa A–Z',
     'tb.s.city': 'Miasto A–Z', 'tb.s.photos': 'Najwięcej zdjęć', 'tb.s.issuer': 'Wystawca A–Z',
     'tb.s.costHigh': 'Wartość: od najwyższej', 'tb.s.costLow': 'Wartość: od najniższej',
-    'tb.t.hasRef': 'Tylko z listem referencyjnym', 'tb.t.hasProject': 'Tylko z realizacją na stronie',
+    'tb.t.hasProject': 'Tylko z realizacją na stronie',
     'ref.all': 'Wszystkie', 'ref.filterLabel': 'Filtruj referencje',
     'ref.type.wspolnota': 'Wspólnoty mieszkaniowe', 'ref.type.zarzadca': 'Zarządcy nieruchomości',
     'ref.type.instytucja': 'Instytucje', 'ref.type.firma': 'Firmy', 'ref.type.inna': 'Inne',
     'ref.letter': 'List referencyjny', 'ref.issuer': 'Wystawca', 'ref.building': 'Obiekt',
     'ref.work': 'Zakres prac', 'ref.year': 'Rok', 'ref.project': 'Zobacz realizację →',
-    'p.refs': 'Referencje', 'p.refsLead': 'Co o tej realizacji napisał inwestor.',
-
     'ct.eyebrow': 'Kontakt', 'ct.h1': 'Porozmawiajmy',
     'ct.company': 'Firma', 'ct.address': 'Adres', 'ct.phone': 'Telefon', 'ct.email': 'E-mail',
 
@@ -165,14 +163,12 @@ const I18N = {
     'tb.s.default': 'Default', 'tb.s.newest': 'Newest first', 'tb.s.oldest': 'Oldest first', 'tb.s.az': 'Name A–Z',
     'tb.s.city': 'City A–Z', 'tb.s.photos': 'Most photos', 'tb.s.issuer': 'Issuer A–Z',
     'tb.s.costHigh': 'Value: highest first', 'tb.s.costLow': 'Value: lowest first',
-    'tb.t.hasRef': 'Only with a reference letter', 'tb.t.hasProject': 'Only with a project on this site',
+    'tb.t.hasProject': 'Only with a project on this site',
     'ref.all': 'All', 'ref.filterLabel': 'Filter references',
     'ref.type.wspolnota': 'Housing communities', 'ref.type.zarzadca': 'Property managers',
     'ref.type.instytucja': 'Institutions', 'ref.type.firma': 'Companies', 'ref.type.inna': 'Other',
     'ref.letter': 'Letter of reference', 'ref.issuer': 'From', 'ref.building': 'Building',
     'ref.work': 'Work carried out', 'ref.year': 'Year', 'ref.project': 'See the project →',
-    'p.refs': 'References', 'p.refsLead': 'What the client wrote about this project.',
-
     'ct.eyebrow': 'Contact', 'ct.h1': 'Let’s talk',
     'ct.company': 'Company', 'ct.address': 'Address', 'ct.phone': 'Phone', 'ct.email': 'Email',
 
@@ -253,14 +249,12 @@ const I18N = {
     'tb.s.default': 'Standard', 'tb.s.newest': 'Neueste zuerst', 'tb.s.oldest': 'Älteste zuerst', 'tb.s.az': 'Name A–Z',
     'tb.s.city': 'Stadt A–Z', 'tb.s.photos': 'Meiste Fotos', 'tb.s.issuer': 'Aussteller A–Z',
     'tb.s.costHigh': 'Auftragswert: höchster zuerst', 'tb.s.costLow': 'Auftragswert: niedrigster zuerst',
-    'tb.t.hasRef': 'Nur mit Referenzschreiben', 'tb.t.hasProject': 'Nur mit Projekt auf dieser Website',
+    'tb.t.hasProject': 'Nur mit Projekt auf dieser Website',
     'ref.all': 'Alle', 'ref.filterLabel': 'Referenzen filtern',
     'ref.type.wspolnota': 'Eigentümergemeinschaften', 'ref.type.zarzadca': 'Hausverwaltungen',
     'ref.type.instytucja': 'Einrichtungen', 'ref.type.firma': 'Unternehmen', 'ref.type.inna': 'Andere',
     'ref.letter': 'Referenzschreiben', 'ref.issuer': 'Aussteller', 'ref.building': 'Objekt',
     'ref.work': 'Ausgeführte Arbeiten', 'ref.year': 'Jahr', 'ref.project': 'Zum Projekt →',
-    'p.refs': 'Referenzen', 'p.refsLead': 'Was der Bauherr über dieses Projekt schrieb.',
-
     'ct.eyebrow': 'Kontakt', 'ct.h1': 'Sprechen wir',
     'ct.company': 'Firma', 'ct.address': 'Adresse', 'ct.phone': 'Telefon', 'ct.email': 'E-Mail',
 
