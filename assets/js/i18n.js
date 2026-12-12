@@ -76,7 +76,7 @@ const I18N = {
     'ref.letter': 'List referencyjny', 'ref.issuer': 'Wystawca', 'ref.building': 'Obiekt',
     'ref.work': 'Zakres prac', 'ref.year': 'Rok', 'ref.project': 'Zobacz realizację →',
     'ct.h1': 'Kontakt',
-    'ct.company': 'Firma', 'ct.address': 'Adres', 'ct.phone': 'Telefon', 'ct.email': 'E-mail',
+    'ct.company': 'Firma', 'ct.address': 'Adres', 'ct.email': 'E-mail',
 
     'lb.close': 'Zamknij ✕', 'lb.prev': '← Poprz.', 'lb.next': 'Nast. →', 'lb.label': 'Galeria',
   },
@@ -154,7 +154,7 @@ const I18N = {
     'ref.letter': 'Letter of reference', 'ref.issuer': 'From', 'ref.building': 'Building',
     'ref.work': 'Work carried out', 'ref.year': 'Year', 'ref.project': 'See the project →',
     'ct.h1': 'Contact',
-    'ct.company': 'Company', 'ct.address': 'Address', 'ct.phone': 'Phone', 'ct.email': 'Email',
+    'ct.company': 'Company', 'ct.address': 'Address', 'ct.email': 'Email',
 
     'lb.close': 'Close ✕', 'lb.prev': '← Prev', 'lb.next': 'Next →', 'lb.label': 'Gallery',
   },
@@ -232,7 +232,7 @@ const I18N = {
     'ref.letter': 'Referenzschreiben', 'ref.issuer': 'Aussteller', 'ref.building': 'Objekt',
     'ref.work': 'Ausgeführte Arbeiten', 'ref.year': 'Jahr', 'ref.project': 'Zum Projekt →',
     'ct.h1': 'Kontakt',
-    'ct.company': 'Firma', 'ct.address': 'Adresse', 'ct.phone': 'Telefon', 'ct.email': 'E-Mail',
+    'ct.company': 'Firma', 'ct.address': 'Adresse', 'ct.email': 'E-Mail',
 
     'lb.close': 'Schließen ✕', 'lb.prev': '← Zurück', 'lb.next': 'Weiter →', 'lb.label': 'Galerie',
   },

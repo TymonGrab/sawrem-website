@@ -582,15 +582,16 @@ html[lang="de"] .ref-thumb i::after { content: ' S.'; }
 /* ---------- Contact ---------- */
 .contact { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--line); }
 .contact > div { padding: 56px 28px; }
+.contact > div:first-child { display: flex; }   /* the details spread over the full height of the map */
 .contact > div + div { border-left: 1px solid var(--line); }
-.contact dl { margin: 0; display: grid; gap: 26px; }
-.contact dt { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
-.contact dd { margin: 0; font-size: 20px; line-height: 1.4; }
+.contact dl { margin: 0; flex: 1; display: grid; grid-auto-rows: 1fr; align-items: center; gap: 28px; }
+.contact dt { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+.contact dd { margin: 0; font-size: clamp(20px, 1.9vw, 28px); line-height: 1.35; }
 .contact dd a { border-bottom: 1px solid var(--line); transition: border-color .2s; }
 .contact dd a:hover { border-color: var(--accent); }
-.contact iframe { width: 100%; height: 100%; min-height: 380px; border: 0; filter: grayscale(1) invert(.92) contrast(.9); }
+.contact iframe { width: 100%; height: 100%; min-height: 520px; border: 0; filter: grayscale(1) invert(.92) contrast(.9); }
 .contact .map { padding: 0; }
-@media (max-width: 820px) { .contact { grid-template-columns: 1fr; } .contact > div { padding: 40px 16px; } .contact > div + div { border-left: 0; border-top: 1px solid var(--line); } .contact .map { padding: 0; } }
+@media (max-width: 820px) { .contact { grid-template-columns: 1fr; } .contact > div { padding: 40px 16px; } .contact > div + div { border-left: 0; border-top: 1px solid var(--line); } .contact .map { padding: 0; } .contact iframe { min-height: 380px; } }
 
 /* Buttons: on hover, two rows of circles grow out of the top and bottom edges at slightly
    different times and merge into a solid fill; leaving reverses it. Circles are added by
