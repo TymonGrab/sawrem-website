@@ -60,7 +60,7 @@ const I18N = {
     ],
 
     'ref.h1': '50 listów<br>referencyjnych',
-    'ref.lead': 'Opinie zarządców nieruchomości, instytucji publicznych i firm, dla których pracowaliśmy — od 1999 roku. <span class="hint">Kliknij, aby powiększyć.</span>',
+    'ref.lead': 'Opinie zarządców nieruchomości, instytucji publicznych i firm, dla których pracowaliśmy — od 1996 roku. <span class="hint">Kliknij, aby powiększyć.</span>',
     'ref.item': 'Referencja',
     'tb.button': 'Sortuj i filtruj', 'tb.sort': 'Sortuj według', 'tb.search': 'Szukaj', 'tb.clear': 'Wyczyść filtry',
     'tb.issuer': 'Wystawca', 'tb.city': 'Miasto', 'tb.period': 'Okres', 'tb.any': 'Wszystkie',
@@ -138,7 +138,7 @@ const I18N = {
     ],
 
     'ref.h1': '50 letters<br>of reference',
-    'ref.lead': 'Feedback from the property managers, public institutions and companies we have worked for since 1999. <span class="hint">Click a letter to enlarge it</span> — the letters themselves are in Polish.',
+    'ref.lead': 'Feedback from the property managers, public institutions and companies we have worked for since 1996. <span class="hint">Click a letter to enlarge it</span> — the letters themselves are in Polish.',
     'ref.item': 'Reference',
     'tb.button': 'Sort & filter', 'tb.sort': 'Sort by', 'tb.search': 'Search', 'tb.clear': 'Clear filters',
     'tb.issuer': 'Issued by', 'tb.city': 'City', 'tb.period': 'Period', 'tb.any': 'All',
@@ -216,7 +216,7 @@ const I18N = {
     ],
 
     'ref.h1': '50<br>Referenz&shy;schreiben',
-    'ref.lead': 'Stimmen von Hausverwaltungen, öffentlichen Einrichtungen und Unternehmen, für die wir seit 1999 gearbeitet haben. <span class="hint">Zum Vergrößern anklicken</span> — die Schreiben selbst sind auf Polnisch.',
+    'ref.lead': 'Stimmen von Hausverwaltungen, öffentlichen Einrichtungen und Unternehmen, für die wir seit 1996 gearbeitet haben. <span class="hint">Zum Vergrößern anklicken</span> — die Schreiben selbst sind auf Polnisch.',
     'ref.item': 'Referenz',
     'tb.button': 'Sortieren & filtern', 'tb.sort': 'Sortieren nach', 'tb.search': 'Suchen', 'tb.clear': 'Filter zurücksetzen',
     'tb.issuer': 'Aussteller', 'tb.city': 'Stadt', 'tb.period': 'Zeitraum', 'tb.any': 'Alle',
