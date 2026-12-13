@@ -30,6 +30,24 @@ function langSwitch() {
   }</div>`;
 }
 
+// Dark / light switch next to the flags: a moon in dark mode, a sun in light mode.
+// The choice is kept in localStorage; each page applies it in <head> before it draws.
+const THEME_ICON = `<svg viewBox="0 0 24 24" aria-hidden="true">
+  <path class="th-moon" d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a7 7 0 0 0 10.7 10.7Z"/>
+  <g class="th-sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M4.9 19.1l1.7-1.7M17.4 6.6l1.7-1.7"/></g>
+</svg>`;
+const isLight = () => document.documentElement.dataset.theme === 'light';
+function themeLabel() { return t(isLight() ? 'theme.toDark' : 'theme.toLight'); }
+function setTheme(light) {
+  const root = document.documentElement;
+  root.classList.add('theme-fade');                      // soft colour change instead of a jump
+  if (light) root.dataset.theme = 'light'; else delete root.dataset.theme;
+  try { localStorage.setItem('sawrem-theme', light ? 'light' : 'dark'); } catch (e) {}
+  const b = document.querySelector('.theme-switch');
+  b.setAttribute('aria-pressed', light); b.setAttribute('aria-label', themeLabel()); b.title = themeLabel();
+  setTimeout(() => root.classList.remove('theme-fade'), 600);
+}
+
 function renderChrome() {
   const here = currentPage();
   const links = NAV.map(([href, key]) =>
@@ -41,6 +59,7 @@ function renderChrome() {
       <nav class="nav-inline">${links}</nav>
       <div class="header-right">
         ${langSwitch()}
+        <button class="theme-switch" aria-pressed="${isLight()}" aria-label="${themeLabel()}" title="${themeLabel()}">${THEME_ICON}</button>
         <button class="burger" data-i18n-aria="menu.label" aria-label="${t('menu.label')}" aria-expanded="false"><i></i><i></i><i></i></button>
       </div>
     </header>
@@ -68,6 +87,9 @@ function renderChrome() {
     const b = e.target.closest('.lang-switch button');
     if (b) setLang(b.dataset.lang);
   });
+  const themeBtn = document.querySelector('.theme-switch');
+  themeBtn.addEventListener('click', () => setTheme(!isLight()));
+  onLang(() => { themeBtn.setAttribute('aria-label', themeLabel()); themeBtn.title = themeLabel(); });
 
   const header = document.querySelector('.site-header');
   const onScroll = () => header.classList.toggle('solid', scrollY > 40);

@@ -5,6 +5,7 @@
 const I18N = {
   pl: {
     'lang.name': 'Polski',
+    'theme.toLight': 'Tryb jasny', 'theme.toDark': 'Tryb ciemny',
     'title.home': 'Sawrem — Rewitalizacja zabytkowych budynków, Wrocław',
     'hero.scroll': 'Przewiń',
     'title.company': 'Firma — Sawrem', 'title.projects': 'Realizacje — Sawrem',
@@ -83,6 +84,7 @@ const I18N = {
 
   en: {
     'lang.name': 'English',
+    'theme.toLight': 'Light mode', 'theme.toDark': 'Dark mode',
     'title.home': 'Sawrem — Historic Building Restoration, Wrocław',
     'hero.scroll': 'Scroll',
     'title.company': 'Company — Sawrem', 'title.projects': 'Projects — Sawrem',
@@ -161,6 +163,7 @@ const I18N = {
 
   de: {
     'lang.name': 'Deutsch',
+    'theme.toLight': 'Heller Modus', 'theme.toDark': 'Dunkler Modus',
     'title.home': 'Sawrem — Sanierung historischer Gebäude, Wrocław',
     'hero.scroll': 'Scrollen',
     'title.company': 'Unternehmen — Sawrem', 'title.projects': 'Projekte — Sawrem',
