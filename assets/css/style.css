@@ -871,18 +871,18 @@ html.lenis, html.lenis body { height: auto; }
 
 /* ---------- Light theme: warm stone beige, never pure white ---------- */
 [data-theme="light"] {
-  --bg: #ebe5d9;       /* warm beige page */
-  --bg-2: #e1d9ca;     /* slightly deeper beige for cards and panels */
-  --line: #cdc3b0;
+  --bg: #d6cdbd;       /* warm stone beige page (clearly not white) */
+  --bg-2: #cbc1af;     /* slightly deeper beige for cards and panels */
+  --line: #b3a68f;
   --text: #1d1b17;
-  --muted: #6b6456;
+  --muted: #5c5548;
   --accent: #8d6e12;   /* deep gold: readable on beige (the bright yellow stays on the logo) */
   color-scheme: light;
 }
 /* Header, sticky filter bar and menu take the beige too */
-[data-theme="light"] .site-header { background: linear-gradient(to bottom, rgba(235,229,217,.94), rgba(235,229,217,0)); }
-[data-theme="light"] .site-header.solid { background: rgba(235,229,217,.96); box-shadow: 0 1px 0 var(--line); }
-[data-theme="light"] .filters { background: rgba(235,229,217,.96); }
+[data-theme="light"] .site-header { background: linear-gradient(to bottom, rgba(214,205,189,.94), rgba(214,205,189,0)); }
+[data-theme="light"] .site-header.solid { background: rgba(214,205,189,.96); box-shadow: 0 1px 0 var(--line); }
+[data-theme="light"] .filters { background: rgba(214,205,189,.96); }
 [data-theme="light"] .lang-switch svg { box-shadow: 0 0 0 1px rgba(0,0,0,.18); }
 /* The logo's house: a deeper yellow that holds up on beige */
 [data-theme="light"] [fill="#fff200"] { fill: #e3b400; }
@@ -895,13 +895,16 @@ html.lenis, html.lenis body { height: auto; }
 [data-theme="light"] .scope li:hover { color: var(--text); background: rgba(141,110,18,.08); }
 [data-theme="light"] .scope li:hover small { color: var(--muted); }
 [data-theme="light"] .ref-meta em, [data-theme="light"] .kind-card small { color: var(--muted); }
-[data-theme="light"] .brand { background: #f4efe5; }
-[data-theme="light"] .brand:hover { background: #fbf8f2; }
+[data-theme="light"] .brand { background: #e0d8ca; }
+[data-theme="light"] .brand:hover { background: #e9e2d6; }
 [data-theme="light"] .ref-card:hover { background: rgba(141,110,18,.06); }
 /* Filter panel: white ticks/badge on the deep gold */
 [data-theme="light"] .tb-badge { color: #fbf8f2; }
 [data-theme="light"] .tb-check i::after { border-color: #fbf8f2; }
 [data-theme="light"] .tb-open .tb-toggle { background: rgba(141,110,18,.08); }
+/* Photo divider lines and the gap between type cards: beige instead of white */
+[data-theme="light"] :is(.grid, .gallery) { --line-c: var(--bg); }
+[data-theme="light"] .kind-cards { background: var(--bg); }
 /* Type cards on Realizacje: dark line drawings */
 [data-theme="light"] .kind-icon { stroke: var(--text); }
 /* The map is shown in its normal light colours, just desaturated */
@@ -916,7 +919,7 @@ html.lenis, html.lenis body { height: auto; }
 [data-theme="light"] .hero-video::after {
   background:
     radial-gradient(ellipse 75% 60% at 50% 48%, rgba(11,11,11,.35), rgba(11,11,11,.7) 100%),
-    linear-gradient(to bottom, rgba(11,11,11,.55) 0%, rgba(11,11,11,.15) 30%, rgba(11,11,11,.25) 70%, #ebe5d9 100%);
+    linear-gradient(to bottom, rgba(11,11,11,.55) 0%, rgba(11,11,11,.15) 30%, rgba(11,11,11,.25) 70%, #d6cdbd 100%);
 }
 /* The big hero logo turns dark while it flies into the (now dark-on-beige) header logo */
 [data-theme="light"] .head-logo.docking { color: #1d1b17; transition: translate 1.6s cubic-bezier(.65,0,.25,1), scale 1.6s cubic-bezier(.65,0,.25,1), opacity .5s ease, color 1.2s ease .3s; }
