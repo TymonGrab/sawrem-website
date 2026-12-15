@@ -15,6 +15,7 @@
   <main id="project"></main>
 
   <script src="assets/js/data.js"></script>
+  <script src="assets/js/descriptions.js"></script>
   <script src="assets/js/logo.js"></script>
   <script src="assets/js/i18n.js"></script>
   <script src="assets/js/main.js"></script>
@@ -28,6 +29,7 @@
 
     onLang(() => {
       document.title = `${pName(p)}, ${pCity(p)} — Sawrem`;
+      const d = DESCRIPTIONS[p.slug]; const desc = d && (d[LANG] || d.pl);
       document.getElementById('project').innerHTML = `
         <section class="project-hero">
           <img src="${photos[0]}" alt="${pName(p)}, ${pCity(p)}">
@@ -47,8 +49,11 @@
         <section class="split">
           <h2>${t('p.about')}</h2>
           <div>
-            <p class="lead">${t('p.lead', { name: pName(p), city: pCity(p) })}</p>
-            <p>${t('p.placeholder')}</p>
+            ${desc ? `
+            <p class="lead">${desc.n}</p>
+            <h3 class="works-h">${t('p.works')}</h3>
+            <p>${desc.s}</p>` : `
+            <p class="lead">${t('p.lead', { name: pName(p), city: pCity(p) })}</p>`}
           </div>
         </section>
 
