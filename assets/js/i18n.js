@@ -32,7 +32,7 @@ const I18N = {
     'kind.modernSub': 'Remonty, przebudowy i termomodernizacje budynków współczesnych',
     'p.about': 'O realizacji',
     'p.lead': '{name}, {city} — kompleksowy remont zabytkowego budynku.',
-    'p.works': 'Zakres prac',
+    'p.works': 'Zakres prac', 'p.years': 'Lata realizacji',
     'p.prev': '← Poprzednia', 'p.next': 'Następna →', 'p.photo': 'Zdjęcie',
 
     'co.eyebrow': 'Firma', 'co.h1': 'Od 1996<br>na rynku budowlanym',
@@ -111,7 +111,7 @@ const I18N = {
     'kind.modernSub': 'Renovation, conversion and energy upgrades of modern buildings',
     'p.about': 'About the project',
     'p.lead': '{name}, {city} — complete renovation of a historic building.',
-    'p.works': 'Scope of works',
+    'p.works': 'Scope of works', 'p.years': 'Years',
     'p.prev': '← Previous', 'p.next': 'Next →', 'p.photo': 'Photo',
 
     'co.eyebrow': 'Company', 'co.h1': 'Building<br>since 1996',
@@ -190,7 +190,7 @@ const I18N = {
     'kind.modernSub': 'Sanierung, Umbau und energetische Modernisierung moderner Gebäude',
     'p.about': 'Über das Projekt',
     'p.lead': '{name}, {city} — Komplettsanierung eines historischen Gebäudes.',
-    'p.works': 'Leistungsumfang',
+    'p.works': 'Leistungsumfang', 'p.years': 'Bauzeit',
     'p.prev': '← Vorheriges', 'p.next': 'Nächstes →', 'p.photo': 'Foto',
 
     'co.eyebrow': 'Unternehmen', 'co.h1': 'Seit 1996<br>am Bau',
