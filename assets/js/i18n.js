@@ -17,8 +17,8 @@ const I18N = {
     'addr': 'ul. Grota Roweckiego 115 B<br>52-232 Wrocław',
     'taxid': 'NIP',
 
-    'home.h1': 'Przywracamy<br>kamienicom<br>dawny blask',
-    'home.lead': 'Kompleksowe remonty zabytkowych budynków mieszkalnych i obiektów użyteczności publicznej — od dachu i elewacji po izolacje fundamentów. Wrocław, Dolny Śląsk i cała Polska.',
+    'home.h1': 'Odnawiamy<br>przeszłość.<br>Budujemy<br>przyszłość.',
+    'home.lead': 'Kompleksowe remonty zabytków, przebudowy i nowe inwestycje — kamienice, obiekty użyteczności publicznej i budynki współczesne. Od dachu i elewacji po instalacje i wykończenie. Wrocław, Dolny Śląsk i cała Polska.',
     'stat.years': 'lat na rynku', 'stat.projects': 'realizacje', 'stat.refs': 'referencji',
     'filter.all': 'Wszystkie', 'filter.other': 'Inne', 'filter.label': 'Filtruj realizacje',
     'band.label': 'Z naszych realizacji',
@@ -96,8 +96,8 @@ const I18N = {
     'addr': 'ul. Grota Roweckiego 115 B<br>52-232 Wrocław, Poland',
     'taxid': 'Tax ID (NIP)',
 
-    'home.h1': 'Bringing<br>historic buildings<br>back to life',
-    'home.lead': 'Complete renovation of historic residential and public buildings — from roofs and façades to foundation waterproofing. Wrocław, Lower Silesia and all across Poland.',
+    'home.h1': 'Restoring<br>the past.<br>Building<br>the future.',
+    'home.lead': 'Complete restoration of historic buildings, conversions and new builds — tenement houses, public buildings and contemporary architecture. From roofs and façades to building services and finishing. Wrocław, Lower Silesia and all across Poland.',
     'stat.years': 'years in business', 'stat.projects': 'projects', 'stat.refs': 'references',
     'filter.all': 'All', 'filter.other': 'Other', 'filter.label': 'Filter projects',
     'band.label': 'From our projects',
@@ -175,8 +175,8 @@ const I18N = {
     'addr': 'ul. Grota Roweckiego 115 B<br>52-232 Wrocław, Polen',
     'taxid': 'Steuer-Nr. (NIP)',
 
-    'home.h1': 'Altbauten<br>in neuem<br>Glanz',
-    'home.lead': 'Umfassende Sanierung historischer Wohn- und öffentlicher Gebäude — vom Dach über die Fassade bis zur Abdichtung der Fundamente. Wrocław, Niederschlesien und ganz Polen.',
+    'home.h1': 'Wir erneuern<br>die Vergangenheit.<br>Wir bauen<br>die Zukunft.',
+    'home.lead': 'Umfassende Sanierung von Baudenkmälern, Umbauten und Neubauten — Mietshäuser, öffentliche Gebäude und moderne Architektur. Vom Dach und der Fassade bis zur Haustechnik und zum Innenausbau. Wrocław, Niederschlesien und ganz Polen.',
     'stat.years': 'Jahre am Markt', 'stat.projects': 'Projekte', 'stat.refs': 'Referenzen',
     'filter.all': 'Alle', 'filter.other': 'Andere', 'filter.label': 'Projekte filtern',
     'band.label': 'Aus unseren Projekten',
