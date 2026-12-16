@@ -42,7 +42,7 @@ const I18N = {
     'co.p2': 'Znajomość rynku producentów materiałów i technologii budowlanych pozwala nam świadczyć usługi najwyższej jakości. Współpracujemy tylko z wiarygodnymi i sprawdzonymi dostawcami.',
     'co.scope': 'Zakres działalności', 'co.scopeLead': 'Kompleksowe remonty obiektów zabytkowych.',
     'co.tech': 'Technologie i produkty, których używamy', 'co.techLead': 'Pracujemy na sprawdzonych systemach renowacyjnych.',
-    'co.build': 'Budownictwo', 'co.buildLead': 'Budowa domów mieszkalnych wraz z infrastrukturą towarzyszącą.',
+    'co.build': 'Budownictwo', 'co.buildLead': 'Budowa, przebudowa i remonty domów mieszkalnych oraz obiektów współczesnych.',
     scope: [
       ['Remonty dachów', 'ceramicznych oraz krytych papą termozgrzewalną'],
       ['Remonty zabytkowych elewacji', 'Keim, Caparol, Baumit'],
@@ -121,7 +121,7 @@ const I18N = {
     'co.p2': 'Our knowledge of building materials and construction technologies lets us deliver work of the highest quality. We only work with reliable, proven suppliers.',
     'co.scope': 'What we do', 'co.scopeLead': 'Complete renovation of historic buildings.',
     'co.tech': 'Technologies and products we use', 'co.techLead': 'We work with proven restoration systems.',
-    'co.build': 'New construction', 'co.buildLead': 'Building homes, together with the infrastructure around them.',
+    'co.build': 'Construction', 'co.buildLead': 'Construction, conversion and renovation of residential and contemporary buildings.',
     scope: [
       ['Roof renovation', 'ceramic tile and torch-on membrane roofs'],
       ['Historic façade restoration', 'Keim, Caparol, Baumit'],
@@ -200,7 +200,7 @@ const I18N = {
     'co.p2': 'Dank unserer Marktkenntnis bei Baustoffherstellern und Bautechnologien bieten wir Leistungen höchster Qualität. Wir arbeiten ausschließlich mit zuverlässigen und bewährten Lieferanten zusammen.',
     'co.scope': 'Leistungen', 'co.scopeLead': 'Umfassende Sanierung denkmalgeschützter Gebäude.',
     'co.tech': 'Technologien und Produkte, die wir verwenden', 'co.techLead': 'Wir arbeiten mit bewährten Sanierungssystemen.',
-    'co.build': 'Neubau', 'co.buildLead': 'Bau von Wohnhäusern samt zugehöriger Infrastruktur.',
+    'co.build': 'Bauwesen', 'co.buildLead': 'Neubau, Umbau und Sanierung von Wohnhäusern und modernen Gebäuden.',
     scope: [
       ['Dachsanierung', 'Keramikdächer und Dächer mit Schweißbahnen'],
       ['Sanierung historischer Fassaden', 'Keim, Caparol, Baumit'],
