@@ -137,7 +137,19 @@
       grid.querySelector('.grid-empty')?.remove();
       if (!shown) grid.insertAdjacentHTML('afterbegin', `<p class="grid-empty">${t('tb.none')}</p>`);
       tb.setStatus(t('tb.showing', { n: shown, total }));
+      fillLastRow(shown);
     }
+
+    // Same as on Referencje: a quiet house tile takes the empty squares of an unfinished last row.
+    const HOUSE = '<svg viewBox="-26 -35 52 70" aria-hidden="true"><path fill-rule="evenodd" d="M-25.6 34.3L-25.6 -21.1L0 -34.2L25.8 -21.1L25.8 34.3ZM-21.1 -18.3L-21.1 29.9L21.2 29.9L21.2 -18.3L-0 -29.1Z"/></svg>';
+    function fillLastRow(n = grid.querySelectorAll('.tile:not([hidden])').length) {
+      grid.querySelector('.ref-fill')?.remove();
+      if (!kind || !n) return;
+      const cols = getComputedStyle(grid).gridTemplateColumns.split(' ').length;
+      const gap = n % cols ? cols - (n % cols) : 0;
+      if (gap) grid.insertAdjacentHTML('beforeend', `<div class="ref-fill tile-fill" style="grid-column: span ${gap}" aria-hidden="true">${HOUSE}<span>${t('ref.fill')}</span></div>`);
+    }
+    addEventListener('resize', () => fillLastRow());
 
     onLang(() => {
       grid.innerHTML = PROJECTS.map((p) => `

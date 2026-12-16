@@ -943,3 +943,5 @@ html.lenis, html.lenis body { height: auto; }
 .ref-fill svg { width: clamp(70px, 7vw, 110px); height: auto; fill: none; }
 .ref-fill svg path { fill: var(--accent); opacity: .55; }
 .ref-fill span { font-family: var(--display); font-size: 13px; letter-spacing: .32em; text-transform: uppercase; color: var(--muted); }
+/* The same closing tile in the projects grid: no cell borders there, the grid's divider lines frame it */
+.tile-fill { border: 0; box-shadow: 0 0 0 var(--line-w) var(--line-c); background-color: var(--bg); }
