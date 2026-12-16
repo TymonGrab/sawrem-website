@@ -7,10 +7,12 @@ const IMG_BASE = 'https://www.sawrem.eu/images/';
 
 const PROJECTS = [
   // Newer jobs from Sawrem's list (budowy aktualiz..xlsx, sheet "Inwestycje - inne"), photos from their archive
-  ['basen-jawor', 'Kryta pływalnia „Słowianka”', 'Jawor', 'llllllll', 2026],
   ['zlobek-siechnice', 'Żłobek Samorządowy', 'Siechnice', 'llllll', 2025],
+  ['basen-jawor', 'Kryta pływalnia „Słowianka”', 'Jawor', 'llllllll', 2026],
   ['basen-brzegdolny', 'Pływalnia Aquasport', 'Brzeg Dolny', 'lllllllll', 2024],
+  ['hallera3', 'Hallera 3', 'Oleśnica', 'ssssss'],
   ['policja-jeleniagora', 'Budynek Policji', 'Jelenia Góra', 'llll', 2022],
+  ['jaworzynska134', 'Jaworzyńska 134', 'Legnica', 'ssss'],
   ['szajnochy5', 'Plac Solny 12 / Szajnochy 5', 'Wrocław', 'ssss'],
   ['staromiejska3', 'Staromiejska 3', 'Jelenia Góra', 'ssss'],
   ['podwale75', 'Podwale 75', 'Wrocław', 'sssssss'],
@@ -19,8 +21,6 @@ const PROJECTS = [
   ['parkowa34', 'Parkowa 34', 'Wrocław', 'sss'],
   ['kochanowskiego10', 'Kochanowskiego 10, 12, 14', 'Wrocław', 'sssssss'],
   ['karkonoska10', 'Aleja Karkonoska 10', 'Wrocław', 'ssssss'],
-  ['jaworzynska134', 'Jaworzyńska 134', 'Legnica', 'ssss'],
-  ['hallera3', 'Hallera 3', 'Oleśnica', 'ssssss'],
   ['cieplicka34b', 'Cieplicka 34 — budynek B', 'Jelenia Góra', 'ssss'],
   ['cieplicka34a', 'Cieplicka 34 — budynek A', 'Jelenia Góra', 'ssssss'],
   ['chalubinskiego4', 'Chałubińskiego 4', 'Wrocław', 'sssssssssss'],
