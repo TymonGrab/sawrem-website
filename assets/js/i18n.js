@@ -252,6 +252,8 @@ const NAME_I18N = {
   'basen-brzegdolny': { en: 'Aquasport swimming pool', de: 'Schwimmhalle Aquasport' },
   'policja-jeleniagora': { en: 'Police building', de: 'Polizeigebäude' },
   'ratusz-jawor': { en: 'Town hall', de: 'Rathaus' },
+  'zajezdnia': { en: 'Zajezdnia History Centre', de: 'Geschichtszentrum Zajezdnia' },
+  'mdk-jeleniagora': { en: 'Youth Culture Centre', de: 'Jugendkulturhaus' },
   'swidnica-teatr': { en: 'Municipal Theatre and Town Hall', de: 'Stadttheater und Rathaus' },
   'klodzko-klasztor': { en: 'Franciscan Monastery', de: 'Franziskanerkloster' },
   'muzeum-boleslawiec': { en: 'Museum of Ceramics', de: 'Keramikmuseum' },
