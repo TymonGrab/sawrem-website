@@ -933,3 +933,13 @@ html.lenis, html.lenis body { height: auto; }
 
 /* Project page: "Scope of works" heading above the description from Sawrem's list */
 .split .works-h { font-family: 'Jost', sans-serif; font-weight: 400; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); margin: 0 0 10px; }
+
+/* References: closing tile that fills the empty cells of an unfinished last row */
+.ref-fill {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px;
+  border-right: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  background: radial-gradient(ellipse at center, rgba(230,200,74,.05), transparent 70%);
+}
+.ref-fill svg { width: clamp(70px, 7vw, 110px); height: auto; fill: none; }
+.ref-fill svg path { fill: var(--accent); opacity: .55; }
+.ref-fill span { font-family: var(--display); font-size: 13px; letter-spacing: .32em; text-transform: uppercase; color: var(--muted); }

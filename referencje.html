@@ -79,7 +79,20 @@
       const list = REFERENCES.filter(matches).sort(SORTS[tb.state.sort]);
       grid.innerHTML = list.length ? list.map((r) => refCard(r)).join('') : `<p class="grid-empty">${t('tb.none')}</p>`;
       tb.setStatus(t('tb.showing', { n: list.length, total: REFERENCES.length }));
+      fillLastRow();
     }
+
+    // When the last row of cards isn't full, a quiet closing tile (the house mark) takes the empty cells.
+    const HOUSE = '<svg viewBox="-26 -35 52 70" aria-hidden="true"><path fill-rule="evenodd" d="M-25.6 34.3L-25.6 -21.1L0 -34.2L25.8 -21.1L25.8 34.3ZM-21.1 -18.3L-21.1 29.9L21.2 29.9L21.2 -18.3L-0 -29.1Z"/></svg>';
+    function fillLastRow() {
+      grid.querySelector('.ref-fill')?.remove();
+      const n = grid.querySelectorAll('.ref-card').length;
+      const cols = getComputedStyle(grid).gridTemplateColumns.split(' ').length;
+      const gap = n % cols ? cols - (n % cols) : 0;
+      if (!n || !gap) return;
+      grid.insertAdjacentHTML('beforeend', `<div class="ref-fill" style="grid-column: span ${gap}" aria-hidden="true">${HOUSE}<span>${t('ref.fill')}</span></div>`);
+    }
+    addEventListener('resize', fillLastRow);
 
     bindRefCards(grid);
     onLang(() => { tb.render(); render(); });
