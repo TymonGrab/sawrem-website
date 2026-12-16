@@ -251,6 +251,15 @@ const NAME_I18N = {
   'zlobek-siechnice': { en: 'Municipal nursery', de: 'Städtische Kinderkrippe' },
   'basen-brzegdolny': { en: 'Aquasport swimming pool', de: 'Schwimmhalle Aquasport' },
   'policja-jeleniagora': { en: 'Police building', de: 'Polizeigebäude' },
+  'ratusz-jawor': { en: 'Town hall', de: 'Rathaus' },
+  'swidnica-teatr': { en: 'Municipal Theatre and Town Hall', de: 'Stadttheater und Rathaus' },
+  'klodzko-klasztor': { en: 'Franciscan Monastery', de: 'Franziskanerkloster' },
+  'muzeum-boleslawiec': { en: 'Museum of Ceramics', de: 'Keramikmuseum' },
+  'brama-chojnowska': { en: 'Chojnów Gate', de: 'Chojnower Tor' },
+  'psm-podwale68': { en: 'Music School, Podwale 68', de: 'Musikschule, Podwale 68' },
+  'um-zgorzelec': { en: 'City Hall', de: 'Stadtverwaltung' },
+  'szklarnie-uw': { en: 'Botanical Garden glasshouses', de: 'Gewächshäuser des Botanischen Gartens' },
+  'przedszkole-strzegom': { en: 'Kindergarten No. 3', de: 'Kindergarten Nr. 3' },
 };
 const CITY_I18N = { Warszawa: { en: 'Warsaw', de: 'Warschau' } };
 
